@@ -10,8 +10,11 @@ import { ContactForm } from './contact-form';
  */
 export function ContactSection({
   defaultEnquiryType,
+  defaultService,
 }: {
   defaultEnquiryType?: 'hire' | 'partner' | 'other';
+  /** Service name to preselect, e.g. from /contact?service=event-technology. */
+  defaultService?: string;
 }) {
   return (
     <section className="ds-section ds-section--subtle">
@@ -26,7 +29,7 @@ export function ContactSection({
         </div>
 
         <Reveal className="ds-contact-first__form">
-          <ContactForm defaultEnquiryType={defaultEnquiryType} />
+          <ContactForm defaultEnquiryType={defaultEnquiryType} defaultService={defaultService} />
         </Reveal>
 
         <div className="ds-contact-first__details ds-stack" style={{ gap: '16px' }}>

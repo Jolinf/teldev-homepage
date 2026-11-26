@@ -42,10 +42,15 @@ export const NAMS_WR = {
   },
 };
 
-/** Bash (usebash.io): TELDEV's events and ticketing partner. Facts from usebash.io, September 2026. */
+/**
+ * Bash (usebash.io): TELDEV's events and ticketing partner. Facts from usebash.io and
+ * usebash.io/pricing, checked 26 November 2026 (cities and the fees line were updated then: Bash now
+ * lists Nigerian cities only, and advertises no Bash fees for an organiser's first six months).
+ */
 export const BASH = {
   name: 'Bash',
   url: 'https://www.usebash.io',
+  instagram: 'https://www.instagram.com/usebashapp/',
   logo: {
     name: 'Bash',
     logo: '/partners/bash-logo.svg',
@@ -53,7 +58,7 @@ export const BASH = {
     ratio: 3328 / 1171,
     href: 'https://www.usebash.io',
   } satisfies PartnerLogo,
-  cities: ['Lagos', 'Abuja', 'Accra', 'Nairobi', 'Johannesburg', 'Kampala'],
+  cities: ['Lagos', 'Abuja', 'Port Harcourt', 'Ibadan', 'Kano', 'Benin City', 'Enugu', 'Ilorin'],
   features: [
     {
       icon: 'layout-template',
@@ -72,8 +77,8 @@ export const BASH = {
     },
     {
       icon: 'gift',
-      title: 'Free to use',
-      body: 'No monthly fees and no per-ticket charges, so more of every event budget goes to the event.',
+      title: 'No Bash fees to start',
+      body: 'New organisers pay no Bash monthly, ticket or setup fees for their first six months. Payment processor fees still apply to paid tickets.',
     },
   ] satisfies { icon: IconName; title: string; body: string }[],
 };

@@ -19,7 +19,7 @@ interface Crumb {
   href?: string;
 }
 
-/** Services overview: copy on the left, a clickable index of all six services on the right. */
+/** Services overview: copy on the left, a clickable index of all seven services on the right. */
 export function IndexHero({
   breadcrumbs,
   title,
@@ -73,7 +73,7 @@ export function IndexHero({
   );
 }
 
-/** Service pages: tabs across the six services, then a compact text-only hero. */
+/** Service pages: tabs across the seven services, then a compact text-only hero. */
 export function ServiceHero({
   current,
   breadcrumbs,

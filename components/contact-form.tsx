@@ -12,7 +12,13 @@ import { SERVICES } from '@/content/services';
 
 const initialState: ContactFormState = { status: 'idle' };
 
-export function ContactForm({ defaultEnquiryType = 'hire' }: { defaultEnquiryType?: 'hire' | 'partner' | 'other' }) {
+export function ContactForm({
+  defaultEnquiryType = 'hire',
+  defaultService = '',
+}: {
+  defaultEnquiryType?: 'hire' | 'partner' | 'other';
+  defaultService?: string;
+}) {
   const [state, formAction, pending] = useActionState(submitContactForm, initialState);
 
   if (state.status === 'success') {
@@ -65,6 +71,7 @@ export function ContactForm({ defaultEnquiryType = 'hire' }: { defaultEnquiryTyp
         id="service"
         name="service"
         label="Service of interest"
+        defaultValue={defaultService}
         options={[{ value: '', label: 'Choose a service' }, ...SERVICES.map((s) => ({ value: s.name, label: s.name }))]}
       />
       <Textarea

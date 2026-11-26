@@ -3,6 +3,7 @@ import { SERVICES } from '@/content/services';
 import { NAMS_WR_CONVENTION } from '@/content/events/nams-wr-convention-2026';
 import { TARS } from '@/content/initiatives/tars';
 import { SPOTLIGHT } from '@/content/initiatives/spotlight';
+import { EVENTS } from '@/content/initiatives/events';
 import { getAllBlogPosts, getAllWorkEntries } from '@/lib/content';
 
 const BASE_URL = 'https://www.teldev.org';
@@ -17,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/work',
     `/work/${TARS.slug}`,
     `/work/${SPOTLIGHT.slug}`,
+    `/work/${EVENTS.slug}`,
     '/blog',
     '/contact',
     '/privacy',

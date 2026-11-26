@@ -30,7 +30,7 @@ export default function ServicesPage() {
       <JsonLd graph={generateJsonLdGraph([breadcrumbSchema(breadcrumbs)])} />
       <IndexHero
         breadcrumbs={breadcrumbs}
-        title="Six services, scoped plainly."
+        title="Seven services, scoped plainly."
         lead="From everyday IT support to cloud, system integration, AI and automation, we simplify the complex and remove the work that should not exist. Tell us the problem; we'll tell you what it takes."
         actions={
           <>

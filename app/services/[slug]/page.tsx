@@ -79,9 +79,15 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             <Button variant="primary" size="lg" icon="arrow-right" href="/contact?type=hire">
               Request a quote
             </Button>
-            <Button variant="ghost" size="lg" href="#how-we-work">
-              See how we work
-            </Button>
+            {nav.more ? (
+              <Button variant="ghost" size="lg" href={nav.more.href}>
+                {nav.more.label}
+              </Button>
+            ) : (
+              <Button variant="ghost" size="lg" href="#how-we-work">
+                See how we work
+              </Button>
+            )}
           </>
         }
       />

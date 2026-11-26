@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { TARS } from '@/content/initiatives/tars';
 import { SPOTLIGHT } from '@/content/initiatives/spotlight';
+import { EVENTS } from '@/content/initiatives/events';
 // import { CaseStudy } from '@/components/case-study';
 import { Testimonial } from '@/components/testimonial';
 import { CTABanner } from '@/components/cta-banner';
@@ -112,6 +113,37 @@ export default function WorkPage() {
                   </Button>
                   <Button variant="ghost" href={SPOTLIGHT.demoUrl}>
                     See a live storefront
+                  </Button>
+                </div>
+              </div>
+            </article>
+          </Reveal>
+          <Reveal delay={200}>
+            <article className="ds-work-feature ds-work-feature--text" style={{ marginTop: '24px' }}>
+              <div className="ds-work-feature__body">
+                <h2 className="h2">{EVENTS.name}</h2>
+                <p className="h5">{EVENTS.tagline}</p>
+                <p className="body text-text-muted">{EVENTS.aim}</p>
+                <ul className="ds-work-feature__facts">
+                  <li>
+                    <Icon name="ticket" size={18} />
+                    Invitations, ticketing and QR check-in, with Bash as our ticketing partner
+                  </li>
+                  <li>
+                    <Icon name="layout-template" size={18} />
+                    Event websites, on-site tech support, communication and live engagement
+                  </li>
+                  <li>
+                    <Icon name="check-circle" size={18} />
+                    {EVENTS.status}
+                  </li>
+                </ul>
+                <div className="ds-row ds-wrap" style={{ gap: '12px', marginTop: '8px' }}>
+                  <Button variant="primary" icon="arrow-right" href={`/work/${EVENTS.slug}`}>
+                    Explore TELDEV Events
+                  </Button>
+                  <Button variant="ghost" href={EVENTS.enquiryHref}>
+                    Make an enquiry
                   </Button>
                 </div>
               </div>

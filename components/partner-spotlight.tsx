@@ -29,7 +29,7 @@ export function PartnerSpotlight() {
         <p className="lead text-text-muted">
           Bash is TELDEV&apos;s events and ticketing partner. The conferences, community sessions and student
           programmes we run or support are listed, ticketed and checked in on Bash, a platform built for events across
-          Africa.
+          Nigeria.
         </p>
         <p className="body text-text-muted">
           For partners planning an event with us, that means one system from the first announcement to the last

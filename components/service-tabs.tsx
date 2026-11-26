@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { SERVICES, type ServiceSlug } from '@/content/services';
 
-/** Tabs across the six service pages. On narrow screens the row scrolls, so the current tab is brought into view. */
+/** Tabs across the seven service pages. On narrow screens the row scrolls, so the current tab is brought into view. */
 export function ServiceTabs({ current }: { current: ServiceSlug }) {
   const ref = useRef<HTMLElement>(null);
 

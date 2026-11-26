@@ -6,16 +6,19 @@ export type ServiceSlug =
   | 'website-development'
   | 'cloud-solutions'
   | 'it-consulting'
-  | 'ai-automation';
+  | 'ai-automation'
+  | 'event-technology';
 
 export interface ServiceNavItem {
   slug: ServiceSlug;
   name: string;
   desc: string;
   icon: IconName;
+  /** A dedicated page with more on this service (shown as a second button on the service page). */
+  more?: { label: string; href: string };
 }
 
-/** Nav/overview copy; the six service lines, ported from the previous site's service pages. */
+/** Nav/overview copy; the seven service lines, ported from the previous site's service pages. */
 export const SERVICES: ServiceNavItem[] = [
   {
     slug: 'helpdesk-support',
@@ -52,6 +55,13 @@ export const SERVICES: ServiceNavItem[] = [
     name: 'AI & automation',
     desc: 'Automate only what earns its keep.',
     icon: 'sparkles',
+  },
+  {
+    slug: 'event-technology',
+    name: 'Event technology & management',
+    desc: 'The tech behind your event, handled.',
+    icon: 'ticket',
+    more: { label: 'Explore TELDEV Events', href: '/work/events' },
   },
 ];
 
@@ -122,5 +132,14 @@ export const SERVICE_DETAILS: Record<ServiceSlug, ServiceDetailCopy> = {
     what: 'We optimise before we automate: every step is eliminated, combined, simplified or kept, and only what survives becomes a candidate. Each candidate is scored on value and risk, every automation gets a defined boundary and failure mode, and AI is used only where it clearly saves time, cost or error, and a person stays in any decision that carries consequence.',
     outcomes:
       'A shorter process, fewer handoffs, and a small number of automations that each pay for themselves. Thirty to ninety days after go-live we re-measure the numbers agreed at the start, and say so plainly if a target was missed.',
+  },
+  'event-technology': {
+    title: 'Event technology & management',
+    lead: 'Invitations, ticketing, event websites, on-site tech and the communication around it. We handle the technology behind your event, so you can focus on the event itself.',
+    problem:
+      "Most events juggle a ticketing platform, a web designer, someone for the screens and Wi-Fi, and a group chat for updates. When those pieces don't talk to each other, the cracks show at the door, on stage and in your guests' inboxes.",
+    what: 'We take the technology side of your event end to end: digital invitations, registration and QR ticketing on Bash, our ticketing partner; event websites; on-site IT, connectivity and display support; announcements, reminders and social media; automated workflows; and live polls, feedback and digital resources for your audience. Pick the whole package or only the parts you need.',
+    outcomes:
+      'One team accountable for every piece of technology at your event, from the first invitation to the last guest out. Fewer moving parts for you, a smoother experience for your guests, and attendance figures afterwards to show how it went.',
   },
 };

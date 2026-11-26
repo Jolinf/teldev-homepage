@@ -84,3 +84,14 @@ body {
   left: var(--space-4);
   top: var(--space-4);
 }
+
+/* Service grids: with an odd number of services, the last card spans the full row instead of sitting alone. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .ds-svc-col:last-child:nth-child(odd) { grid-column: span 12 / span 12; }
+}
+@media (min-width: 1024px) {
+  .ds-svc-col:last-child:nth-child(3n + 1) { grid-column: span 12 / span 12; }
+}
+@media (max-width: 767px) {
+  .ds-svc-compact .ds-svc-col:last-child:nth-child(odd) { grid-column: span 12 / span 12; }
+}
