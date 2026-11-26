@@ -120,7 +120,11 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
       <Section>
         <CTABanner
-          heading={`Need help with ${detail.title.toLowerCase()}?`}
+          heading={
+            slug === 'event-technology'
+              ? 'Planning an event? Make it a TELDEV event.'
+              : `Need help with ${detail.title.toLowerCase()}?`
+          }
           body="Tell us what's going wrong or what you want to build. We reply within one working day with a plain answer on how we'd approach it."
           cta="Request a quote"
         />

@@ -58,8 +58,8 @@ export const SERVICES: ServiceNavItem[] = [
   },
   {
     slug: 'event-technology',
-    name: 'Event technology & management',
-    desc: 'The tech behind your event, handled.',
+    name: 'TELDEV Events',
+    desc: 'Event technology, from invite to check-in.',
     icon: 'ticket',
     more: { label: 'Explore TELDEV Events', href: '/work/events' },
   },
@@ -134,7 +134,7 @@ export const SERVICE_DETAILS: Record<ServiceSlug, ServiceDetailCopy> = {
       'A shorter process, fewer handoffs, and a small number of automations that each pay for themselves. Thirty to ninety days after go-live we re-measure the numbers agreed at the start, and say so plainly if a target was missed.',
   },
   'event-technology': {
-    title: 'Event technology & management',
+    title: 'TELDEV Events',
     lead: 'Invitations, ticketing, event websites, on-site tech and the communication around it. We handle the technology behind your event, so you can focus on the event itself.',
     problem:
       "Most events juggle a ticketing platform, a web designer, someone for the screens and Wi-Fi, and a group chat for updates. When those pieces don't talk to each other, the cracks show at the door, on stage and in your guests' inboxes.",
