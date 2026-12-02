@@ -3,11 +3,14 @@
  * improve learning in Nigerian schools. Shown as the featured item on /work, on its own page at
  * /work/ai-ready-schools, and announced on the blog.
  *
- * Keep `status` and `progress` honest: only list what has actually happened. Steps 2 to 4 are the plan,
- * and the copy must never present them as under way until they are.
+ * Keep `status` and `progress` honest: only list what has actually happened. No school has had a session yet;
+ * the pilot comes first, and Steps 2 to 4 are the plan. The copy must never present them as under way until they are.
  *
  * Framing: the coach frame. Schools are never described as failing or broken; the initiative helps
  * students and teachers gain more. Exam failure rates stay off this page on purpose.
+ *
+ * Not for this page: pricing or fees (set after the pilot), the pilot timetable and session plans, and
+ * internal strategy (the school management system, the funding plan).
  */
 
 export interface TarsPhoto {
@@ -26,19 +29,24 @@ export const TARS = {
   slug: 'ai-ready-schools',
   name: 'TELDEV AI-Ready Schools Initiative',
   short: 'TARS',
-  status: 'Now booking schools',
+  status: 'Now choosing pilot schools',
   tagline: 'Helping Nigerian schools find where their students can gain the most, and get them there.',
-  aim: 'The TARS initiative is TELDEV\'s long-term programme to help Nigerian schools find where their students can gain the most, and help them get there. It starts by showing students and teachers how to use AI to learn better now, and grows into research, targeted support for teaching and learning, and a learning assistant for students and teachers.',
+  aim: 'The TARS initiative is TELDEV\'s long-term programme to help Nigerian schools find where their students can gain the most, and help them get there. It builds on what the national curriculum already asks of schools: it starts by showing students and teachers how to use AI to learn and teach better, and grows into research, targeted support and a learning assistant for students and teachers.',
   blogSlug: 'introducing-tars-teldev-ai-ready-schools',
   image: {
     src: '/work/tars-classroom.webp',
     alt: 'Secondary school students in uniform gathered around a laptop in a classroom, with a facilitator crouching beside them to guide.',
   } as TarsPhoto | undefined,
 
+  mission:
+    'To help Nigerian schools bring the digital skills in the national curriculum to life, and find where every student can gain the most.',
+  vision:
+    'Every Nigerian student, from Primary 1 to SS3, learning with the support they need, and every teacher with the time to teach.',
+
   facts: [
-    { label: 'Who it\'s for', value: 'Secondary school students and teachers, senior secondary first' },
-    { label: 'Starts with', value: 'AI readiness workshops for students and teachers' },
-    { label: 'Built on', value: 'Research, with each school\'s permission and parents\' consent' },
+    { label: 'Who it\'s for', value: 'Students and teachers, senior secondary first, growing to Primary 1' },
+    { label: 'Starts with', value: 'A pilot in a small number of Lagos secondary schools' },
+    { label: 'Built on', value: 'The national curriculum, and research with consent' },
     { label: 'Where', value: 'Lagos, to start: private, public and mission schools' },
   ],
 
@@ -89,7 +97,7 @@ export const TARS = {
     {
       title: 'Better learning, now',
       focus: 'Students and teachers learn to use AI to support learning today: explaining difficult topics, practising and checking work, and saving teachers time on preparation.',
-      note: 'Under way',
+      note: 'Starting with the pilot',
     },
     {
       title: 'A closer look',
@@ -108,12 +116,51 @@ export const TARS = {
     },
   ] as { title: string; focus: string; note?: string }[],
 
-  stagesLead: 'Step 1 for SS1 and SS2 students is TARS Launchpad, a series in five stages. Every school begins with Learning with AI, and schools that want to go further continue through the series.',
+  curriculumLead: 'TARS does not add a subject. Nigeria\'s revised national curriculum already asks schools to teach digital skills: Basic Digital Literacy in upper primary, which includes topics on AI and robotics, and Digital Technologies in junior and senior secondary. TARS helps schools teach them well and put them to work across the subjects they already teach.',
+  curriculum: [
+    {
+      title: 'Strengthen what is already taught',
+      body: 'Practical, hands-on support for digital topics that many schools find hard to teach without specialist staff or devices.',
+    },
+    {
+      title: 'AI inside existing subjects',
+      body: 'Students and teachers use AI to explain, practise and check work in Mathematics, English, the sciences and other subjects, so it supports lessons instead of competing for timetable space.',
+    },
+    {
+      title: 'Measured, not assumed',
+      body: 'Each school\'s progress is checked at the start and the end, so what TARS claims rests on evidence from real classrooms.',
+    },
+  ],
+
+  levelsLead: 'The aim is the whole of a child\'s schooling, from Primary 1 to SS3. TARS starts at senior secondary, and what it offers grows stronger at each level up.',
+  levels: [
+    {
+      title: 'Primary 1 to 3',
+      body: 'Support for teachers: preparing lessons and materials with AI. Pupils learn the foundations through the subjects they already take.',
+      note: 'Planned',
+    },
+    {
+      title: 'Primary 4 to 6',
+      body: 'Teacher-led demonstrations linked to Basic Digital Literacy: what AI is, and why it can be wrong.',
+      note: 'Planned',
+    },
+    {
+      title: 'JSS 1 to 3',
+      body: 'Supervised use by students, linked to Digital Technologies, and AI and innovation clubs.',
+      note: 'Planned',
+    },
+    {
+      title: 'SS 1 to 3',
+      body: 'The full TARS Launchpad, study and exam preparation, and student projects.',
+      note: 'Where TARS starts',
+    },
+  ] as { title: string; body: string; note?: string }[],
+
+  stagesLead: 'Step 1 for SS1 and SS2 students is TARS Launchpad, a series in five stages run over several weeks, with a weekly session for teachers alongside. Every session ends on the same rule: Think. Check. Own.',
   stages: [
     {
       title: 'Learning with AI',
       focus: 'What AI is, what it can and cannot do, and how it can support learning.',
-      note: 'Where every school begins',
     },
     {
       title: 'Study Smarter with AI',
@@ -129,7 +176,7 @@ export const TARS = {
     },
     {
       title: 'Creating with AI',
-      focus: 'How AI works, and putting everything students have learned into a practical project.',
+      focus: 'Putting everything students have learned into a practical project on a problem in their own school or community.',
     },
   ] as { title: string; focus: string; note?: string }[],
   ss3: {
@@ -137,12 +184,27 @@ export const TARS = {
     body: 'For students finishing secondary school and waiting for admission: practical digital skills they can use to earn, work and keep learning. Timed after WAEC and NECO so it never competes with exam preparation. Planned; details to be announced.',
   },
 
+  pilotLead: 'Before TARS reaches more schools, it is being tested in a pilot. What the pilot shows will shape the programme, how schools join it and what comes next.',
+  pilot: [
+    { label: 'Schools', value: 'A small number of Lagos secondary schools' },
+    { label: 'Who takes part', value: 'SS1 and SS2 students, and selected teachers' },
+    { label: 'How long', value: 'Four to eight weeks, fitted around the school timetable' },
+    { label: 'Cost to the school', value: 'Free' },
+  ],
+  pilotPoints: [
+    'All five Launchpad stages, and a weekly session for teachers',
+    'A student project on a real problem in their school or community',
+    'Short checks at the start and end, so progress is measured, not guessed',
+    'A TELDEV coordinator for each school, and a private report at the end',
+  ],
+  pilotNote: 'Each pilot school signs a pilot agreement, and no student takes part without a parent\'s consent and their own agreement.',
+
   teachersLead: 'Teachers are an equal focus of the initiative. The aim is to equip them to bring out the best in every student, and to give them back time for teaching.',
   teachers: [
     {
-      when: 'Now',
-      title: 'A teacher session at every school',
-      body: 'Using AI to save time on lesson plans, practice questions and marking guides, and practical ways to keep assessment fair, such as assignments AI cannot simply complete and short oral checks.',
+      when: 'In the pilot',
+      title: 'A weekly session for teachers',
+      body: 'Using AI to prepare lessons, practice questions and marking guides, to support students who are struggling and to cut routine admin, and practical ways to keep assessment fair.',
     },
     {
       when: 'In the research',
@@ -176,44 +238,61 @@ export const TARS = {
   ],
   researchNote: 'A university research partner, not TELDEV, leads the analysis and signs off the findings. Each school receives its own findings privately before anything is published.',
 
-  commitmentsLead: 'The research only works if schools and parents can trust it. These commitments hold for every school.',
+  commitmentsLead: 'TARS only works if schools and parents can trust it. These commitments hold for every school.',
   commitments: [
-    { title: 'Invited, never required', body: 'A school can take the workshops and decline the research.' },
-    { title: 'Consent first', body: 'No student takes part in research without a parent\'s consent and the student\'s own agreement.' },
+    { title: 'Invited, never required', body: 'A school can take part in the sessions and decline the research.' },
+    { title: 'Consent first', body: 'No student takes part without a parent\'s consent and the student\'s own agreement.' },
     { title: 'Anonymous', body: 'Findings never identify a student or teacher, or a school without its permission.' },
-    { title: 'Never sold', body: 'Student data is never sold or used for advertising. TELDEV owns the tools it builds, not students\' data.' },
+    { title: 'Never sold', body: 'Student data is never sold, used for advertising or given to sponsors. TELDEV owns the tools it builds, not students\' data.' },
     { title: 'Agreed in writing', body: 'Each school\'s participation is set out in a written agreement on what is collected and how it is protected.' },
     { title: 'Within the law', body: 'Data is handled in line with the Nigeria Data Protection Act 2023, and research is reviewed by an ethics committee.' },
   ],
 
+  adviserLead: 'TARS is guided by an experienced educationist who reviews its plans and helps keep them grounded in how Nigerian schools really work.',
+  adviser: {
+    name: 'Dr. Olatoye Taiwo Akeem, Ph.D.',
+    role: 'Education Adviser, TARS',
+    photo: '/team/olatoye-taiwo-akeem.webp',
+    bio: 'Dr. Olatoye Taiwo Akeem is an education consultant, author and publisher with over three decades of experience in teaching, school administration and teacher development. He has founded and managed nursery, primary and secondary schools, and advises school owners, administrators and teachers on curriculum, instructional supervision and school improvement. He has written and published more than 40 books and educational resources.',
+    href: 'https://dr-olatoye.vercel.app/',
+  },
+
   steps: [
-    { title: 'Get in touch', body: 'A school contacts us, or we reach out. One short call to agree a date and the classes taking part.' },
-    { title: 'Workshop day', body: 'We bring the facilitators and materials, plus devices and internet for schools that need them. Students and teachers each get a hands-on session.' },
-    { title: 'An invitation to the research', body: 'We explain the research and what the school gets from it. The school decides; the workshops do not depend on it.' },
-    { title: 'Follow-up', body: 'The school receives a short summary of the session, and, if it joins the research, findings about its own students it can act on.' },
+    { title: 'Express interest', body: 'Get in touch, or we reach out. One short call to see whether a pilot place suits your school.' },
+    { title: 'Agree and prepare', body: 'A pilot agreement, consent forms for parents, and a quick readiness check of rooms, power and devices.' },
+    { title: 'The sessions', body: 'Short sessions for students and a weekly session for teachers, over four to eight weeks. We bring the facilitators, laptop, projector and devices.' },
+    { title: 'Your report', body: 'A private report on what changed for your students and teachers, and an invitation to the research that follows.' },
   ],
 
   partnersLead: 'Improving learning at scale takes more than one organisation. We are looking for partners who share the aim.',
   partners: [
     { title: 'Researchers and universities', body: 'Lead the research in Step 2: design, ethics review, supervision and analysis.' },
-    { title: 'School leaders', body: 'Host the workshops and take part in research that shows where your students can gain the most.' },
+    { title: 'School leaders', body: 'Host the pilot and take part in research that shows where your students can gain the most.' },
     { title: 'Policymakers', body: 'Help align the initiative with education priorities and open the way for public schools to take part.' },
-    { title: 'Funders and technology partners', body: 'Support the research and improvements while they run, or contribute devices, connectivity and platforms.' },
+    { title: 'Funders and technology partners', body: 'Support the pilot, the research and the improvements that follow, or contribute devices, connectivity and platforms.' },
   ],
 
   progress: [
-    { date: 'October 2026', text: 'TARS initiative launched. Student and teacher workshop programmes written.' },
-    { date: 'October 2026', text: 'First invitations sent to secondary schools across Lagos.' },
-    { date: 'Next', text: 'First workshops, and a university research partner for Step 2, which is planned for 2027. Announced here as they happen.' },
+    { date: 'October 2026', text: 'TARS initiative launched. Student and teacher programmes written.' },
+    { date: 'November 2026', text: 'Pilot designed, and an Education Adviser joined the initiative.' },
+    { date: 'Next', text: 'The pilot in Lagos secondary schools, then a university research partner for Step 2, planned for 2027. Announced here as they happen.' },
   ],
 
   faq: [
     {
-      q: 'Do we have to take part in the research?',
-      a: 'No. The research is an invitation. A school can take the workshops and decline it, and nothing about the workshops changes.',
+      q: 'Does TARS add a new subject?',
+      a: 'No. It helps schools teach the digital skills the national curriculum already includes, and use AI to support the subjects they already teach.',
     },
     {
-      q: 'Is the research a way to assess our teachers?',
+      q: 'What does the pilot cost?',
+      a: 'Nothing. Pilot schools take part free of charge. What the pilot shows will shape how schools join TARS after it.',
+    },
+    {
+      q: 'Do we have to take part in the research?',
+      a: 'No. The research is an invitation. A school can take part in the sessions and decline it, and nothing about the sessions changes.',
+    },
+    {
+      q: 'Is TARS a way to assess our teachers?',
       a: 'No. It studies teaching methods and working conditions, including how much time administration takes, so teachers can be better supported. Nothing gathered is used to appraise or rank an individual teacher.',
     },
     {
@@ -222,7 +301,7 @@ export const TARS = {
     },
     {
       q: 'What happens to student data?',
-      a: 'We collect only what the research needs, with consent, anonymise it for analysis and never sell it. Each school\'s participation is covered by a written agreement.',
+      a: 'We collect only what is needed, with consent, use codes instead of names, and never sell it or share it with sponsors. Each school\'s participation is covered by a written agreement.',
     },
     {
       q: 'Is the learning assistant available now?',
@@ -230,11 +309,11 @@ export const TARS = {
     },
     {
       q: 'Do students need their own phones?',
-      a: 'No. We use the school\'s devices or bring our own, already set up, so students never sign up for anything or enter personal details. We work within your school\'s rules on phones.',
+      a: 'No. We bring our own laptop, projector and a few shared devices, already set up, so students never sign up for anything or enter personal details. We work within your school\'s rules on phones.',
     },
     {
       q: 'Won\'t teaching AI encourage cheating?',
-      a: 'Students already have AI on their phones. The workshops teach them to use it to understand topics and check their own work, and teachers learn how to set work that AI cannot simply complete.',
+      a: 'Students already have AI on their phones. TARS teaches them to use it to understand topics and check their own work, and teachers learn how to set work that AI cannot simply complete.',
     },
     {
       q: 'How do you handle safety and photos?',
@@ -242,7 +321,7 @@ export const TARS = {
     },
     {
       q: 'Which schools can take part?',
-      a: 'Secondary schools of every kind: private, public and mission. We are starting in Lagos. If your school is elsewhere, get in touch; we will tell you when we can reach you.',
+      a: 'The pilot is with secondary schools in Lagos. After it, TARS will open to schools of every kind: private, public and mission. If your school is elsewhere, get in touch; we will tell you when we can reach you.',
     },
   ],
 };

@@ -66,7 +66,7 @@ export default function TarsPage() {
             </ul>
             <div className="ds-row ds-wrap" style={{ gap: '12px' }}>
               <Button variant="primary" size="lg" icon="arrow-right" href="/contact?type=partner">
-                Book a workshop
+                Become a pilot school
               </Button>
               <Button variant="ghost" size="lg" href={`/blog/${TARS.blogSlug}`}>
                 Read the story
@@ -98,6 +98,20 @@ export default function TarsPage() {
             </div>
           ))}
         </dl>
+        <div className="ds-two-col ds-two-col--start" style={{ marginTop: '24px' }}>
+          <Reveal className="ds-card ds-card--onSubtle ds-stack" style={{ gap: '10px' }}>
+            <p className="small ds-tars-stages__note" style={{ marginTop: 0 }}>
+              Our mission
+            </p>
+            <p className="h5">{TARS.mission}</p>
+          </Reveal>
+          <Reveal delay={100} className="ds-card ds-card--onSubtle ds-stack" style={{ gap: '10px' }}>
+            <p className="small ds-tars-stages__note" style={{ marginTop: 0 }}>
+              Our vision
+            </p>
+            <p className="h5">{TARS.vision}</p>
+          </Reveal>
+        </div>
       </Section>
 
       {/* Why */}
@@ -152,6 +166,39 @@ export default function TarsPage() {
         </ol>
       </Section>
 
+      {/* Curriculum */}
+      <Section>
+        <SectionHeader heading="Built on the national curriculum" lead={TARS.curriculumLead} />
+        <div className="ds-tars-stages ds-tars-stages--3">
+          {TARS.curriculum.map((c, i) => (
+            <Reveal key={c.title} delay={i * 80} className="ds-card ds-stack" style={{ gap: '10px' }}>
+              <h3 className="h5">{c.title}</h3>
+              <p className="body text-text-muted">{c.body}</p>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
+      {/* Levels */}
+      <Section subtle>
+        <SectionHeader heading="From Primary 1 to SS3" lead={TARS.levelsLead} />
+        <ol className="ds-tars-stages ds-tars-stages--4">
+          {TARS.levels.map((l, i) => (
+            <Reveal
+              key={l.title}
+              as="li"
+              delay={i * 80}
+              className="ds-card ds-card--onSubtle ds-stack"
+              style={{ gap: '10px' }}
+            >
+              <h3 className="h5">{l.title}</h3>
+              <p className="body text-text-muted">{l.body}</p>
+              {l.note && <p className="small ds-tars-stages__note">{l.note}</p>}
+            </Reveal>
+          ))}
+        </ol>
+      </Section>
+
       {/* Stages */}
       <Section>
         <SectionHeader heading="Step 1: TARS Launchpad" lead={TARS.stagesLead} />
@@ -179,6 +226,27 @@ export default function TarsPage() {
             <p className="body text-text-muted">{TARS.ss3.body}</p>
           </div>
         </Reveal>
+      </Section>
+
+      {/* Pilot */}
+      <Section navy>
+        <SectionHeader heading="The pilot" lead={TARS.pilotLead} />
+        <dl className="ds-event-facts ds-event-facts--4">
+          {TARS.pilot.map((f) => (
+            <div key={f.label}>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <ul className="ds-tars-points" style={{ marginTop: '24px' }}>
+          {TARS.pilotPoints.map((p) => (
+            <li key={p}>{p}</li>
+          ))}
+        </ul>
+        <p className="body text-text-muted" style={{ marginTop: '16px' }}>
+          {TARS.pilotNote}
+        </p>
       </Section>
 
       {/* Teachers */}
@@ -244,6 +312,34 @@ export default function TarsPage() {
         </div>
       </Section>
 
+      {/* Education adviser */}
+      <Section>
+        <SectionHeader heading="Our Education Adviser" lead={TARS.adviserLead} />
+        <Reveal className="ds-card ds-adviser">
+          <div className="ds-media ds-adviser__media">
+            <ImagePlaceholder
+              ratio="1x1"
+              label="Portrait"
+              src={TARS.adviser.photo}
+              alt={`Portrait of ${TARS.adviser.name}`}
+              sizes="240px"
+            />
+          </div>
+          <div className="ds-stack" style={{ gap: '10px' }}>
+            <h3 className="h4">{TARS.adviser.name}</h3>
+            <p className="small ds-tars-stages__note" style={{ marginTop: 0 }}>
+              {TARS.adviser.role}
+            </p>
+            <p className="body text-text-muted">{TARS.adviser.bio}</p>
+            <div>
+              <Button variant="ghost" icon="arrow-up-right" href={TARS.adviser.href}>
+                More about Dr. Olatoye
+              </Button>
+            </div>
+          </div>
+        </Reveal>
+      </Section>
+
       {/* How schools join */}
       <Section navy>
         <SectionHeader heading="How a school takes part" />
@@ -266,7 +362,7 @@ export default function TarsPage() {
       <Section>
         <div className="ds-two-col ds-two-col--start">
           <div className="ds-stack" style={{ gap: '24px' }}>
-            <SectionHeader heading="Where we are" lead="Updated as schools sign up and workshops take place." />
+            <SectionHeader heading="Where we are" lead="Updated as the pilot and the research take shape." />
             <ol className="ds-timeline">
               {TARS.progress.map((p, i) => (
                 <Reveal
@@ -320,8 +416,8 @@ export default function TarsPage() {
       <Section>
         <Reveal>
           <CTABanner
-            heading="Bring the TARS initiative to your school"
-            body="Tell us about your school and the classes you'd like to include, or how you would like to partner. We'll arrange a short call."
+            heading="Become a TARS pilot school"
+            body="Tell us about your school and the SS1 and SS2 classes you'd like to include, or how you would like to partner. We'll arrange a short call."
             cta="Get in touch"
             href="/contact?type=partner"
           />
