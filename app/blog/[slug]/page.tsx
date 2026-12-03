@@ -24,6 +24,7 @@ import {
 } from '@/lib/seo';
 import { JsonLd } from '@/components/json-ld';
 import { findTeamMember } from '@/content/team';
+import { findSavedAuthor } from '@/lib/authors';
 
 export function generateStaticParams() {
   return getAllBlogPosts().map((post) => ({ slug: post.slug }));
@@ -61,7 +62,8 @@ export default async function BlogPostPage({ params }: PageProps) {
   const post = getBlogPost(slug);
   if (!post) notFound();
   const { frontmatter: fm } = post;
-  const authorImage = findTeamMember(fm.author ?? '')?.image;
+  const authorImage =
+    fm.authorImage ?? findTeamMember(fm.author ?? '')?.image ?? findSavedAuthor(fm.author ?? '')?.image;
   const headings = getHeadings(post.content);
   const related = getAllBlogPosts()
     .filter((p) => p.slug !== slug)

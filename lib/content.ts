@@ -16,6 +16,8 @@ const blogFrontmatterSchema = z.object({
   imageAlt: z.string().optional(),
   author: z.string().optional().default('TELDEV Technologies'),
   authorRole: z.string().optional(),
+  /** Byline photo for guest authors; team members' photos come from content/team.ts. */
+  authorImage: z.string().optional(),
 });
 
 const workFrontmatterSchema = z.object({

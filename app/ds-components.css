@@ -752,3 +752,13 @@ select.ds-control { appearance: none; padding-right: var(--space-8); }
 .ds-faq-nav a:hover { color: var(--link); }
 .ds-faq-group { scroll-margin-top: 96px; }
 .ds-faq__a--flush { padding-left: 0; }
+
+/* ---------- blog admin ---------- */
+.ds-admin-layout { display: grid; gap: var(--space-8); grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 1100px) { .ds-admin-layout { grid-template-columns: minmax(0, 1fr) 300px; } .ds-admin-aside { position: sticky; top: 96px; } }
+.ds-admin-row { display: grid; gap: var(--space-4); grid-template-columns: 1fr; }
+@media (min-width: 640px) { .ds-admin-row { grid-template-columns: 1fr 1fr; } }
+.ds-admin-preview { max-height: 640px; overflow: auto; border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-6); max-width: none; }
+.ds-admin-preview img { max-width: 100%; height: auto; border-radius: var(--radius-md); }
+.ds-admin-cover { width: 100%; max-width: 480px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-md); }
+.ds-admin-avatar { width: 88px; height: 88px; border-radius: var(--radius-full); object-fit: cover; }
