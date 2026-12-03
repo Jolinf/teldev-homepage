@@ -716,3 +716,39 @@ select.ds-control { appearance: none; padding-right: var(--space-8); }
 .ds-adviser { display: grid; gap: var(--space-6); grid-template-columns: 1fr; align-items: start; }
 .ds-adviser__media { max-width: 240px; border-radius: var(--radius-xl); overflow: hidden; }
 @media (min-width: 768px) { .ds-adviser { grid-template-columns: 240px 1fr; } }
+
+/* ---------- support plans, SLA, FAQ ---------- */
+.ds-plans { display: grid; gap: var(--space-6); grid-template-columns: 1fr; align-items: stretch; }
+@media (min-width: 900px) { .ds-plans { grid-template-columns: repeat(3, 1fr); } }
+.ds-plan { display: flex; flex-direction: column; gap: var(--space-4); height: 100%; }
+.ds-plan--featured { border: 2px solid var(--primary); box-shadow: var(--shadow-md); }
+.ds-plan__price { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-2); }
+.ds-plan__amount { font-size: 2.25rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; color: var(--text); font-variant-numeric: tabular-nums; }
+.ds-plan__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+.ds-plan__list li { display: flex; gap: var(--space-3); align-items: flex-start; }
+.ds-plan__list li > svg { flex-shrink: 0; margin-top: 4px; color: var(--link); }
+.ds-plan__cta { margin-top: auto; align-self: flex-start; }
+.ds-compare-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+.ds-compare { width: 100%; border-collapse: collapse; min-width: 560px; }
+.ds-compare th, .ds-compare td { padding: var(--space-4) var(--space-5); text-align: center; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.ds-compare tbody tr:last-child th, .ds-compare tbody tr:last-child td { border-bottom: 0; }
+.ds-compare thead th { font-weight: 800; color: var(--text); background: var(--bg-subtle); }
+.ds-compare tbody th { text-align: left; font-weight: 500; color: var(--text); }
+.ds-compare__yes { color: var(--link); display: inline-flex; }
+.ds-compare__no { color: var(--text-muted); }
+.ds-compare--sla { min-width: 720px; }
+.ds-compare--sla th, .ds-compare--sla td { text-align: left; vertical-align: top; }
+.ds-compare--sla tbody th { font-weight: 800; white-space: nowrap; }
+.ds-compare__eg { display: block; margin-top: 4px; }
+@media (min-width: 1024px) { .ds-detail-cols--4 { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 768px) { .ds-process--3 { grid-template-columns: repeat(3, 1fr); } }
+.ds-sla-split { display: grid; gap: var(--space-12); grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 900px) { .ds-sla-split { grid-template-columns: 1fr 1fr; } }
+.ds-faq-layout { display: grid; gap: var(--space-10); grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 1024px) { .ds-faq-layout { grid-template-columns: 220px minmax(0, 760px); gap: var(--space-16); } .ds-faq-nav { position: sticky; top: 96px; } }
+.ds-faq-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
+@media (min-width: 1024px) { .ds-faq-nav ul { flex-direction: column; gap: var(--space-3); } }
+.ds-faq-nav a { color: var(--text-muted); font-weight: 600; }
+.ds-faq-nav a:hover { color: var(--link); }
+.ds-faq-group { scroll-margin-top: 96px; }
+.ds-faq__a--flush { padding-left: 0; }

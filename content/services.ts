@@ -25,6 +25,7 @@ export const SERVICES: ServiceNavItem[] = [
     name: 'Helpdesk support',
     desc: 'Fast, human help when something breaks.',
     icon: 'headset',
+    more: { label: 'See support plans', href: '/support-plans' },
   },
   {
     slug: 'network-infrastructure',

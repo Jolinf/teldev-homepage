@@ -81,7 +81,7 @@ export function generateMetadata(config: SEOConfig): Metadata {
   };
 }
 
-type SchemaType = 'ProfessionalService' | 'Service' | 'Article' | 'BreadcrumbList' | 'Event';
+type SchemaType = 'ProfessionalService' | 'Service' | 'Article' | 'BreadcrumbList' | 'Event' | 'FAQPage';
 
 export function generateStructuredData(type: SchemaType, data: Record<string, unknown>): object {
   return { '@context': 'https://schema.org', '@type': type, ...data };
@@ -138,6 +138,16 @@ export function breadcrumbSchema(items: { label: string; href?: string }[]) {
       position: i + 1,
       name: item.label,
       item: item.href ? `${SITE_URL}${item.href}` : undefined,
+    })),
+  });
+}
+
+export function faqSchema(items: { q: string; a: string }[]) {
+  return generateStructuredData('FAQPage', {
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
     })),
   });
 }
