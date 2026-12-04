@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `/work/${SPOTLIGHT.slug}`,
     `/work/${EVENTS.slug}`,
     '/blog',
+    '/blog/write-for-us',
     '/support-plans',
     '/sla',
     '/faq',

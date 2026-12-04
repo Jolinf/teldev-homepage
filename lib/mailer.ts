@@ -62,8 +62,23 @@ async function getGraphAccessToken(): Promise<string> {
   return response.data.access_token as string;
 }
 
-async function sendGraphEmail(params: { sender: string; subject: string; text: string; html: string; to: string[]; replyTo: string[] }) {
-  const { sender, subject, text, html, to, replyTo } = params;
+export interface MailAttachment {
+  name: string;
+  contentType: string;
+  /** Base64-encoded file bytes. Graph's sendMail caps the whole request at ~4 MB. */
+  contentBytes: string;
+}
+
+async function sendGraphEmail(params: {
+  sender: string;
+  subject: string;
+  text: string;
+  html: string;
+  to: string[];
+  replyTo: string[];
+  attachments?: MailAttachment[];
+}) {
+  const { sender, subject, text, html, to, replyTo, attachments } = params;
   const accessToken = await getGraphAccessToken();
   const body = {
     message: {
@@ -71,6 +86,16 @@ async function sendGraphEmail(params: { sender: string; subject: string; text: s
       body: { contentType: 'HTML', content: html || text },
       toRecipients: to.map((address) => ({ emailAddress: { address } })),
       replyTo: replyTo.map((address) => ({ emailAddress: { address } })),
+      ...(attachments?.length
+        ? {
+            attachments: attachments.map((a) => ({
+              '@odata.type': '#microsoft.graph.fileAttachment',
+              name: a.name,
+              contentType: a.contentType,
+              contentBytes: a.contentBytes,
+            })),
+          }
+        : {}),
     },
     saveToSentItems: true,
   };
@@ -88,18 +113,37 @@ export interface ContactFields {
   message: string;
 }
 
-function buildContactNotificationEmail(fields: ContactFields, submittedAt: Date) {
-  const safeName = escapeHtml(fields.name);
-  const submittedAtLabel = `${submittedAt.toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' })} UTC`;
+function submittedAtLabel(submittedAt: Date) {
+  return `${submittedAt.toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' })} UTC`;
+}
 
-  const details: Array<{ label: string; value: string }> = [
-    { label: 'Name', value: formatValue(fields.name) },
-    { label: 'Email', value: formatValue(fields.email) },
-    { label: "I'm getting in touch about", value: formatValue(fields.enquiryType) },
-    { label: 'Service of interest', value: formatValue(fields.service) },
-    { label: 'Message', value: formatValue(fields.message) },
-    { label: 'Submitted at', value: submittedAtLabel },
-  ];
+function buildContactNotificationEmail(fields: ContactFields, submittedAt: Date) {
+  return buildNotificationEmail({
+    heading: 'New enquiry',
+    formName: 'the contact form',
+    name: fields.name,
+    details: [
+      { label: 'Name', value: formatValue(fields.name) },
+      { label: 'Email', value: formatValue(fields.email) },
+      { label: "I'm getting in touch about", value: formatValue(fields.enquiryType) },
+      { label: 'Service of interest', value: formatValue(fields.service) },
+      { label: 'Message', value: formatValue(fields.message) },
+      { label: 'Submitted at', value: submittedAtLabel(submittedAt) },
+    ],
+  });
+}
+
+function buildNotificationEmail(opts: {
+  heading: string;
+  formName: string;
+  name: string;
+  details: Array<{ label: string; value: string }>;
+  note?: string;
+}) {
+  const { heading, formName, details, note } = opts;
+  const safeName = escapeHtml(opts.name);
+  const safeHeading = escapeHtml(heading);
+  const safeForm = escapeHtml(formName);
 
   const logoUrl = process.env.CONTACT_EMAIL_LOGO_URL || '';
   const logoMarkup = logoUrl
@@ -122,12 +166,13 @@ function buildContactNotificationEmail(fields: ContactFields, submittedAt: Date)
   `;
 
   const text = [
-    `${BRAND_NAME}: New enquiry`,
+    `${BRAND_NAME}: ${heading}`,
     '',
-    `${fields.name} submitted the contact form on teldev.org. Details below.`,
+    `${opts.name} submitted ${formName} on teldev.org. Details below.`,
     '',
     ...details.map((detail) => `${detail.label}: ${detail.value}`),
     '',
+    ...(note ? [note, ''] : []),
     'Reply directly to this email to reach the sender.',
     '',
     'The TELDEV Technologies website',
@@ -140,10 +185,10 @@ function buildContactNotificationEmail(fields: ContactFields, submittedAt: Date)
       <head>
         <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>New enquiry</title>
+        <title>${safeHeading}</title>
       </head>
       <body style="margin:0;padding:0;background:#f4f7f8;font-family:Arial,Helvetica,sans-serif;color:#111827;">
-        <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">${safeName} submitted the contact form on teldev.org.</div>
+        <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">${safeName} submitted ${safeForm} on teldev.org.</div>
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f4f7f8;padding:28px 12px;">
           <tr>
             <td align="center">
@@ -152,11 +197,12 @@ function buildContactNotificationEmail(fields: ContactFields, submittedAt: Date)
                   <td style="padding:34px 34px 26px;border-top:5px solid ${BRAND_ACCENT};">
                     ${logoMarkup}
                     <div style="background:${BRAND_ACCENT_SOFT};border-left:4px solid ${BRAND_ACCENT};padding:14px 16px;margin-bottom:24px;">
-                      <h1 style="margin:0;color:${BRAND_DARK};font-size:22px;line-height:1.25;">New enquiry</h1>
+                      <h1 style="margin:0;color:${BRAND_DARK};font-size:22px;line-height:1.25;">${safeHeading}</h1>
                     </div>
                     <p style="margin:0 0 14px;color:#334155;font-size:15px;line-height:1.65;">
-                      <strong>${safeName}</strong> submitted the contact form on teldev.org. Details are below. Reply to this email to write back directly to them.
+                      <strong>${safeName}</strong> submitted ${safeForm} on teldev.org. Details are below. Reply to this email to write back directly to them.
                     </p>
+                    ${note ? `<p style="margin:0 0 14px;color:#334155;font-size:15px;line-height:1.65;">${escapeHtml(note)}</p>` : ''}
                     ${detailMarkup}
                     <div style="margin-top:28px;padding-top:22px;border-top:1px solid #e2e8f0;color:#475569;font-size:14px;line-height:1.6;">
                       <p style="margin:0 0 4px;">Warm regards,</p>
@@ -167,7 +213,7 @@ function buildContactNotificationEmail(fields: ContactFields, submittedAt: Date)
                 </tr>
                 <tr>
                   <td style="background:#f8fafc;border-top:1px solid #e2e8f0;padding:18px 34px;color:#64748b;font-size:12px;line-height:1.6;text-align:center;">
-                    This message was generated automatically by the teldev.org contact form. Reply to this email to reach ${safeName} directly.
+                    This message was generated automatically by ${safeForm} on teldev.org. Reply to this email to reach ${safeName} directly.
                   </td>
                 </tr>
               </table>
@@ -215,5 +261,56 @@ export async function sendContactNotification(fields: ContactFields) {
   } catch (err) {
     console.error('[contact] failed', getGraphErrorDetails(err));
     return { ok: false as const, error: 'Could not send your message right now. Please try again shortly.' };
+  }
+}
+
+export interface GuestPostFields {
+  name: string;
+  email: string;
+  title: string;
+  bio: string;
+  link: string;
+  note: string;
+  file: MailAttachment;
+}
+
+export async function sendGuestPostSubmission(fields: GuestPostFields) {
+  if (!isGraphConfigured()) {
+    console.error('Microsoft Graph credentials are not configured; refusing to send.');
+    return { ok: false as const, error: 'Guest post submissions are not configured on this deployment.' };
+  }
+
+  const { text, html } = buildNotificationEmail({
+    heading: 'New guest post submission',
+    formName: 'the guest post form',
+    name: fields.name,
+    note: 'The article is attached. To publish it, upload the file in the site admin and choose "Guest author".',
+    details: [
+      { label: 'Name', value: formatValue(fields.name) },
+      { label: 'Email', value: formatValue(fields.email) },
+      { label: 'Proposed title', value: formatValue(fields.title) },
+      { label: 'Author bio', value: formatValue(fields.bio) },
+      { label: 'Profile link', value: formatValue(fields.link) },
+      { label: 'Note to the editor', value: formatValue(fields.note) },
+      { label: 'File', value: fields.file.name },
+      { label: 'Submitted at', value: submittedAtLabel(new Date()) },
+    ],
+  });
+
+  try {
+    const response = await sendGraphEmail({
+      sender: CONTACT_SENDER_EMAIL,
+      to: [CONTACT_RECIPIENT_EMAIL],
+      replyTo: [fields.email],
+      subject: `Guest post submission: ${fields.title}`,
+      text,
+      html,
+      attachments: [fields.file],
+    });
+    console.log('[guest-post] sent', { to: CONTACT_RECIPIENT_EMAIL, status: response.status });
+    return { ok: true as const };
+  } catch (err) {
+    console.error('[guest-post] failed', getGraphErrorDetails(err));
+    return { ok: false as const, error: 'Could not send your submission right now. Please try again shortly.' };
   }
 }

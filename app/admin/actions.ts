@@ -101,6 +101,9 @@ export async function publishPost(formData: FormData): Promise<PublishResult> {
   const slug = slugify(p.slug) || slugify(p.title);
 
   try {
+    if (slug === 'write-for-us') {
+      return { ok: false, error: '/blog/write-for-us is the guest post page. Choose another web address.' };
+    }
     if (await readRepoFile(`content/blog/${slug}.mdx`)) {
       return { ok: false, error: `A post at /blog/${slug} already exists. Change the web address.` };
     }

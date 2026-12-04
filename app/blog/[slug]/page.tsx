@@ -11,6 +11,7 @@ import { ImagePlaceholder } from '@/components/ui/image-placeholder';
 import { Logomark } from '@/components/logomark';
 import { BlogCard } from '@/components/blog-card';
 import { CTABanner } from '@/components/cta-banner';
+import { Button } from '@/components/ui/button';
 import { ArticleProse, mdxComponents } from '@/components/article-prose';
 import { ArticleToc } from '@/components/article-toc';
 import { ArticleShare } from '@/components/article-share';
@@ -182,6 +183,18 @@ export default async function BlogPostPage({ params }: PageProps) {
                     and useful for businesses, institutions and individuals, starting in Nigeria.
                   </p>
                 </div>
+              </div>
+              <div className="ds-post-guest">
+                <div className="ds-stack" style={{ gap: '6px' }}>
+                  <h2 className="h4">Have something to share?</h2>
+                  <p className="body text-text-muted">
+                    Write for the TELDEV blog. If you have made technology work in a business, school or community, we
+                    would like to publish your story under your name.
+                  </p>
+                </div>
+                <Button variant="secondary" icon="arrow-right" href="/blog/write-for-us">
+                  Submit a guest post
+                </Button>
               </div>
             </footer>
           </div>

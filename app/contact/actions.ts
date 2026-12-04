@@ -37,7 +37,8 @@ export async function submitContactForm(_prevState: ContactFormState, formData: 
     for (const issue of parsed.error.issues) {
       const key = issue.path[0];
       if (key === 'name' || key === 'email' || key === 'enquiryType' || key === 'message' || key === 'agreed') {
-        fieldErrors[key] = issue.message;
+        // zod ignores the custom message on z.literal for a missing checkbox, so set it here.
+        fieldErrors[key] = key === 'agreed' ? 'Agree to be contacted to send this enquiry.' : issue.message;
       }
     }
     return { status: 'error', message: 'Check the highlighted fields and try again.', fieldErrors };

@@ -23,6 +23,7 @@ export function Footer() {
             <Link href="/partnerships">Partnerships</Link>
             <Link href="/work">Work</Link>
             <Link href="/blog">Blog</Link>
+            <Link href="/blog/write-for-us">Write for us</Link>
             <Link href="/support-plans">Support plans</Link>
             <Link href="/sla">Service levels</Link>
             <Link href="/faq">FAQ</Link>
