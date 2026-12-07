@@ -1,0 +1,125 @@
+---
+title: "Building an eFootball Mobile Cup Tracker with AI"
+excerpt: "A practical look at how AI helped turn an eFootball tournament’s complex rules into a working HTML tracker and Excel workbook, without writing code."
+category: "Guides"
+date: "2026-12-07"
+readTime: "8 min read"
+draft: false
+image: "/blog/building-an-efootball-mobile-cup-tracker-with-ai/cover-mxdb764v.webp"
+imageAlt: "Tournament bracket and PS5 controller"
+author: "Kehinde Ajayi"
+authorRole: "Hybrid Cloud & Infrastructure Consultant"
+authorImage: "/authors/kehinde-ajayi-mxdb764v.webp"
+---
+
+Let me start with the part nobody puts in a tutorial: I did not wake up one morning and decide to build a tracker with AI. I woke up with a cup to run. Nineteen players, five groups, and a group chat that I knew would ask “who is top of the group?” about four seconds after the first result came in.
+
+So we went looking for an app. Not just any app, mind you. We wanted the perfect one, and it had to be cheap, because this is a community cup and not the Champions League. Nobody was about to pay a subscription to find out who finished second in a group on a phone game. We searched, we compared, we squinted at feature lists. And every time, one of two things happened: the app wanted more money than the cup deserved, or it came with limitations that did not fit how we run things. Our format is a little unusual, with five groups, one of them short a player, and an extra round to make the numbers work. Most apps wanted me to bend the cup to fit them. I was not going to bend the cup.
+
+Meanwhile, Plan B was quietly waiting in the corner: calculating the tables by hand. Points, then goal difference, then goals scored, then head-to-head, for nineteen people who would absolutely check my maths. Plan B did not last long. I know my limits, and one of them is arguing about a goal difference at midnight.
+
+Then it hit me. I work in IT. I spend my days telling people that the right tool is the one that fits the problem. So why was I still hunting for an app that someone else had built for someone else’s cup? What if, instead of finding the app, I described it, and let AI build the one I actually needed? This is the story of how that went, including the parts where I was not exactly neat about it.
+
+## First, the boring bit I nearly skipped: deciding the rules
+
+Before I typed a single word to the AI, I sat down and wrote out how my own cup works. This sounds obvious until you try it. It turns out “everyone knows how it works” is not a specification. Here is what I settled on:
+
+-   Groups: single round, 3 points for a win and 1 for a draw.
+-   Ranking: points, goal difference, goals scored, head-to-head, then a draw of lots.
+-   Play-in: the weakest group winner from A to D plays E2, and the weakest runner-up plays E1.
+-   Quarterfinals: A1 v B2, B1 v A2, C1 v D2 and D1 v C2, with a play-in winner taking the slot where one applies.
+-   Semifinals: QF1 winner v QF3 winner, and QF2 winner v QF4 winner.
+-   Knockout: every tie, including the final, is home and away. A level aggregate goes to penalties, with no away-goals rule.
+
+If you take one thing from this section, take this: if you cannot explain your rules to a friend in a few lines, you cannot explain them to an AI either.
+
+## Then I wrote the prompt, typos and all
+
+Here is what I actually sent. I did not tidy it, so yes, “wnt” and “uderstand” are both in there, and the AI worked it out anyway. This screenshot is recreated from the chat with the player names blurred. The line I would keep in every prompt you ever write is the last one, where I asked it to confirm what it understood before doing anything.
+
+![Original prompt with player names blurred](/blog/building-an-efootball-mobile-cup-tracker-with-ai/image-1-mxdb764v.webp)
+
+Figure 1. The original prompt
+
+## And then the AI did something I did not expect: it asked me questions
+
+I half expected it to charge ahead and hand me something wrong. Instead, Claude played the plan back to me and pushed back in all the right places. For a start, ten qualifiers cannot make a true Round of 16, so that extra round is really a play-in. It also asked how to compare the group winners, how to break ties, and how the final should be played. Good questions, and the kind I would have discovered the hard way in the middle of the cup.
+
+I answered, then typed “go ahead”. Two words. Easily the most productive thing I did in the whole project. It then built both files and tested them.
+
+## If you want to try this, here is the prompt I would send today
+
+My original prompt got the job done, but with what I know now, this is the cleaner version I would use. Swap the text in square brackets for your own details. It is a template, not the prompt I originally sent.
+
+Create an HTML file and an Excel file for my \[game\] cup competition. I do not want to write any code.
+
+Groups: \[list each group, player and team\]. Each player plays the others in the group \[once\]. Win = 3, draw = 1, loss = 0.
+
+Rank by \[points, goal difference, goals scored, head-to-head, draw of lots\]. The top \[2\] qualify.
+
+Knockout: \[list every pairing and any play-in rule, and who advances to which match\]. \[Home and away / single match\]. If level, \[penalties / away goals\].
+
+Tables, qualifiers and the bracket must update automatically when I enter results. Let me replace a player manually.
+
+Before building, confirm what you understand, point out gaps or unfairness in my format, and ask your questions. After building, test both files with sample results and tell me any limitations.
+
+## So what did we actually end up with?
+
+Two files, as promised. First, a web page (HTML) where I enter results and watch the groups, qualifiers and bracket update on their own. The screenshots below use sample scores to show how it works. They are not real match results, and all player names are blurred.
+
+![HTML group stage with sample scores](/blog/building-an-efootball-mobile-cup-tracker-with-ai/image-2-mxdb764v.webp)
+
+Figure 2. HTML group tables and results (sample data)
+
+![HTML knockout bracket with sample scores](/blog/building-an-efootball-mobile-cup-tracker-with-ai/image-3-mxdb764v.webp)
+
+Figure 3. HTML knockout bracket through to the champion (sample data)
+
+Second, an Excel workbook that does the same job, for the days when a spreadsheet just feels more trustworthy. Same deal: sample scores, blurred names.
+
+![Excel group tables with sample scores](/blog/building-an-efootball-mobile-cup-tracker-with-ai/image-4-mxdb764v.webp)
+
+Figure 4. Excel group tables (sample data, rendered in LibreOffice)
+
+![Excel knockout sheet with sample scores](/blog/building-an-efootball-mobile-cup-tracker-with-ai/image-5-mxdb764v.webp)
+
+Figure 5. Excel knockout sheet, manual replacement columns cropped (sample data, rendered in LibreOffice)
+
+And this is the bit I enjoy most. A finished group table that tells you, without any arguing, who is Qualified and who is Out. Names and teams are blurred here too, so you will have to take my word that somebody had a rough tournament.
+
+![Group C table with player and team names blurred](/blog/building-an-efootball-mobile-cup-tracker-with-ai/image-6-mxdb764v.webp)
+
+Figure 6. A group table with the Status column, player and team names blurred (sample view)
+
+## Now, the honest part: what this setup cannot do
+
+There were a few things this setup could not do. I am sure we could have made it better, but we were okay with it at the time. So if you want to use the same setup, here are a few things you should know:
+
+-   The HTML and Excel files do not sync, so choose one as the official record.
+-   The HTML version saves results in one browser only, so download a backup regularly.
+-   Group E has three players, so they play two group matches while others play three. Both its qualifiers also go through the play-in.
+-   The Excel screenshots and tests used LibreOffice, so check the workbook in your copy of Excel before match day.
+-   If an earlier result changes, check the knockout scores already entered.
+
+## What I took away from all this
+
+Somewhere between the hunt for the perfect cheap app and the “go ahead” message, I stopped looking for a tool and started describing one. IT and AI are about leveraging the resources you already have to make things better. My job here was to know the competition, make the decisions and ask well. The AI wrote the code. You still have to check the output, but not being a programmer no longer has to stop you from building something useful.
+
+If you want to try it yourself, this is the order I would go in:
+
+1.  Write down your rules before opening the AI tool.
+2.  Give it the full details and ask it to confirm first.
+3.  Answer its questions, then test the output with sample results.
+4.  Protect people’s privacy before you share screenshots.
+
+## Where I did my homework
+
+I did not copy data from these pages, but they are some of the places that helped me understand what I was doing while I worked on this: the game itself, how to write good prompts, how a browser saves results, and how Excel adds things up by condition.
+
+1.  KONAMI. eFootball, App Store listing. [https://apps.apple.com/us/app/efootball/id1117270703](https://apps.apple.com/us/app/efootball/id1117270703)
+2.  Anthropic. Prompt engineering overview. [https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)
+3.  Anthropic. Best practices for prompt engineering. [https://claude.com/blog/best-practices-for-prompt-engineering](https://claude.com/blog/best-practices-for-prompt-engineering)
+4.  MDN Web Docs. Window: localStorage property. [https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage)
+5.  Microsoft Support. SUMIFS function. [https://support.microsoft.com/en-us/excel/sumifs-function](https://support.microsoft.com/en-us/excel/sumifs-function)
+
+eFootball is a trademark of its owner. This is an independent community competition write-up.
