@@ -1,0 +1,94 @@
+---
+title: "From Electricity Arguments to AI: How I Used AI to Solve a Shared Meter Billing Problem"
+excerpt: "Use AI to turn a shared electricity billing dispute into a simple Excel tracker that calculates usage, splits costs fairly, and makes everyday life easier."
+category: "Insights"
+date: "2026-12-14"
+readTime: "5 min read"
+draft: false
+image: "/blog/how-i-used-ai-to-solve-a-shared-meter-billing-problem/cover-mxndmaif.webp"
+imageAlt: "A modern AI-powered solution for shared electricity billing in a Lagos apartment, featuring a smart meter, laptop displaying an automated Excel electricity consumption dashboard, and an AI robot assistant."
+author: "Kehinde Ajayi"
+authorRole: "Hybrid Cloud & Infrastructure Consultant"
+authorImage: "/authors/kehinde-ajayi-mxdb764v.webp"
+---
+
+Lagos is a bustling city with quite a number of flipsides. Getting an apartment is one thing; finding one that actually suits your needs is another. And even after finding what seems like the perfect place, you may discover a few surprises.
+
+One of ours was a shared prepaid electricity meter. My siblings and I were soon asking a familiar question: **who consumes the most electricity, and how much should each person pay?**
+
+Nobody was suggesting room inspections or monitoring how often someone switches on their television. We had better things to do! We just needed a fair way to track usage without turning the apartment into an electricity investigation unit.
+
+## Let the Meter Do the Talking
+
+The idea was simple: take regular readings and use the difference to work out each person’s consumption. One catch: a single prepaid meter only shows the total. To bill fairly by usage, each room needs its own sub-meter. Any gap between the sub-meters and the main meter (corridor lights, a shared pumping machine) can be split equally.
+
+I considered Microsoft Excel, then thought about the formulas, references, colour rules and history I would need to set up. Honestly, I got bored just thinking about it. So I took the easier route: **I used AI.**
+
+## The Prompt
+
+You don’t need to be an Excel expert. You need to describe the problem clearly. Here is a prompt you can copy and adapt:
+
+Create an Excel tracker for splitting electricity costs in a shared apartment in Lagos. We have 4 rooms, each with its own sub-meter.
+
+1\. A Settings sheet where I can change the tariff per kWh (start with ₦209.50, IKEDC Band A), VAT (7.5%) and the consumption thresholds.
+
+2\. A Readings sheet with month, room, previous and current reading. Calculate units, energy cost, VAT and amount payable automatically. Carry each current reading forward as the next previous reading, and flag a current reading lower than the previous one.
+
+3\. Colour indicators: green (Healthy) up to 60 units a month, yellow (Average) up to 100, red (Heavy) above 100.
+
+4\. A Dashboard with a month selector showing each room’s units, bill, share of total, status, change from last month and a bar chart.
+
+Use formulas, not typed-in results, and fill it with sample data so I can test it.
+
+The more specific you are about inputs, calculations and what you want to see, the less fixing you do later.
+
+## The Tracker
+
+The billing logic is straightforward:
+
+**Units consumed = Current reading − Previous reading**
+
+**Amount payable = Units × Tariff × (1 + VAT rate)**
+
+Band A feeders are meant to supply at least 20 hours of power a day \[1\]. For Ikeja Electric (IKEDC) residential customers, the Band A rate is ₦209.50 per kWh \[2\]\[3\], with VAT at 7.5% \[4\]. Tariffs change and feeders can be downgraded, so check the rate on your latest token receipt. When it changes, you edit one cell.
+
+![Settings: tariff, VAT and colour thresholds](/blog/how-i-used-ai-to-solve-a-shared-meter-billing-problem/image-1-mxndmaif.webp)
+
+Figure 1: Settings: tariff, VAT and colour thresholds
+
+![Readings and automatic billing (sample data)](/blog/how-i-used-ai-to-solve-a-shared-meter-billing-problem/image-2-mxndmaif.webp)
+
+Figure 2: Readings and automatic billing (sample data)
+
+The dashboard makes it readable at a glance. Nobody should need a Microsoft Excel certification to know whether their consumption is reasonable.
+
+![Dashboard with colour-coded consumption indicators (sample data)](/blog/how-i-used-ai-to-solve-a-shared-meter-billing-problem/image-3-mxndmaif.webp)
+
+Figure 3: Dashboard with colour-coded consumption indicators (sample data)
+
+**Disclaimer:** The colour indicators are based on consumption thresholds you define, while the actual billing depends on accurate readings and the applicable tariff. All names and figures shown are samples.
+
+## The Lagos Electricity Olympics
+
+No discussion about shared electricity is complete without the usual suspects. There’s the one who says, “Me? I hardly switch on anything. I only charge my phone.” Meanwhile, their room has an air conditioner, standing fan, television, decoder, laptop, refrigerator and enough charging cables to power a small technology hub.
+
+Then there’s “I don’t even stay at home most of the time,” yet somehow electricity follows them around. And the legendary “I was not even around when the meter was reading that high!”
+
+At this point, the spreadsheet is less a billing tool and more an independent witness. The goal isn’t to embarrass anyone, just to make sure everyone pays for what they actually use.
+
+## What This Taught Me About AI
+
+What struck me was how quickly an everyday problem became a practical solution. I didn’t need to learn advanced Excel formulas first. I needed to know what I wanted and communicate it clearly.
+
+AI doesn’t always have to build the next big application or automate an entire organisation. Sometimes it solves the little problems that make everyday life unnecessarily complicated. It doesn’t have to replace what we do; it can help us do it better, faster and with less frustration.
+
+The meter has spoken. The spreadsheet has calculated. Lagos, please, let there be light!
+
+## References
+
+1.  Nigerian Electricity Regulatory Commission (2026). May 2026 Supplementary Order to the MYTO 2024 for Ikeja Electric. [https://nerc.gov.ng/wp-content/uploads/2026/05/IE\_MYTO\_MAY\_2026.pdf](https://nerc.gov.ng/wp-content/uploads/2026/05/IE_MYTO_MAY_2026.pdf)
+2.  Nairametrics (3 July 2024). DisCos announce new electricity tariff increase for Band A customers. [https://nairametrics.com/2024/07/03/discos-announce-new-electricity-tariff-increase-for-band-a-customers](https://nairametrics.com/2024/07/03/discos-announce-new-electricity-tariff-increase-for-band-a-customers)
+3.  Okonkwo, A. (24 November 2026). Electricity Tariff 2027: 150kWh on Band A vs Band B, Worked Out. AidaPay. [https://aidapay.ng/articles/electricity-tariff-2027-band-b-150kwh](https://aidapay.ng/articles/electricity-tariff-2027-band-b-150kwh)
+4.  Streamsowers & Köhn (28 May 2026). Examination of the VAT Provisions under the Nigeria Tax Act, 2025. Mondaq. [https://www.mondaq.com/nigeria/tax-authorities/1793598/examination-of-the-value-added-tax-provisions-under-the-nigeria-tax-act-2025](https://www.mondaq.com/nigeria/tax-authorities/1793598/examination-of-the-value-added-tax-provisions-under-the-nigeria-tax-act-2025)
+
+Links accessed 13 December 2026.
