@@ -5,7 +5,7 @@ import { assessApi, assessConfigured } from '@/lib/admin/assess';
 
 const ACTIONS = new Set([
   'attempts', 'delete-attempt', 'companies', 'create-company', 'update-company', 'delete-company',
-  'roster', 'roster-add', 'roster-remove', 'queue-invites', 'send-invites',
+  'roster', 'roster-add', 'roster-remove', 'queue-invites', 'send-invites', 'leads', 'lead-status', 'delete-lead',
 ]);
 
 export type AssessResult = { ok: true; data: any } | { ok: false; error: string; loggedOut?: boolean };

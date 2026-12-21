@@ -25,6 +25,11 @@ type Company = {
   id: string; name: string; code: string; pre_open: boolean; post_open: boolean; roster_count: number;
   pre_done: number; post_done: number; invited: number; invite_outstanding: number;
 };
+type Lead = {
+  id: string; company: string; hr_email: string; contact_name: string; note: string; share_name: boolean;
+  referrer_name: string; referrer_email: string; referrer_position: string; referrer_percent: number | null;
+  status: string; notified: boolean; created_at: string;
+};
 type Person = { email: string; name: string; invite_status: string; invited_at: string | null };
 
 const fmt = (d: string | null) => (d ? new Date(d).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : '');
@@ -96,14 +101,15 @@ async function readFile(f: File) {
 /* ---------- page ---------- */
 
 export function AssessmentsAdmin() {
-  const [tab, setTab] = useState<'companies' | 'results'>('companies');
+  const [tab, setTab] = useState<'companies' | 'results' | 'leads'>('companies');
   return (
     <div className="ds-stack" style={{ gap: '20px' }}>
       <div className="ds-row" style={{ gap: '8px' }} role="tablist">
         <button role="tab" aria-selected={tab === 'companies'} className={`ds-btn ds-btn--sm ${tab === 'companies' ? 'ds-btn--primary' : 'ds-btn--ghost'}`} onClick={() => setTab('companies')}>Companies and staff</button>
         <button role="tab" aria-selected={tab === 'results'} className={`ds-btn ds-btn--sm ${tab === 'results' ? 'ds-btn--primary' : 'ds-btn--ghost'}`} onClick={() => setTab('results')}>Results</button>
+        <button role="tab" aria-selected={tab === 'leads'} className={`ds-btn ds-btn--sm ${tab === 'leads' ? 'ds-btn--primary' : 'ds-btn--ghost'}`} onClick={() => setTab('leads')}>Training leads</button>
       </div>
-      {tab === 'companies' ? <Companies /> : <Results />}
+      {tab === 'companies' ? <Companies /> : tab === 'results' ? <Results /> : <Leads />}
     </div>
   );
 }
@@ -400,6 +406,69 @@ function Results() {
                 </td>
               </tr>
             ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- leads: guests who recommended the training to their organisation ---------- */
+
+const LEAD_STATUSES = ['new', 'contacted', 'won', 'closed'];
+
+function Leads() {
+  const [rows, setRows] = useState<Lead[]>([]);
+  const [err, setErr] = useState('');
+  const [version, setVersion] = useState(0);
+  const load = useCallback(() => setVersion((v) => v + 1), []);
+  useEffect(() => {
+    let live = true;
+    call('leads')
+      .then((d) => { if (live) { setRows(d.leads); setErr(''); } })
+      .catch((e) => { if (live) setErr((e as Error).message); });
+    return () => { live = false; };
+  }, [version]);
+
+  return (
+    <div className="ds-stack" style={{ gap: '14px' }}>
+      {err && <Notice kind="error">{err}</Notice>}
+      <p className="body-sm text-text-muted" style={{ margin: 0 }}>
+        People who finished the free AI assessment and asked us to contact their organisation about the training. Where they asked not to be named, do not mention them when you get in touch.
+      </p>
+      <div className="ds-row ds-wrap" style={{ gap: '10px', alignItems: 'center' }}>
+        <button type="button" className="ds-btn ds-btn--secondary ds-btn--sm" onClick={load}>Refresh</button>
+        <span className="caption text-text-muted">{rows.length} {rows.length === 1 ? 'lead' : 'leads'}, {rows.filter((l) => l.status === 'new').length} new</span>
+      </div>
+      <div className="ds-admin-scroll" style={{ maxHeight: 'none' }}>
+        <table className="ds-admin-table">
+          <thead><tr><th>Received</th><th>Organisation</th><th>Contact</th><th>Note</th><th>Recommended by</th><th>Score</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            {rows.map((l) => (
+              <tr key={l.id}>
+                <td>{fmt(l.created_at)}</td>
+                <td><b>{l.company}</b></td>
+                <td>{l.contact_name}{l.contact_name && <br />}<a href={`mailto:${l.hr_email}`}>{l.hr_email}</a></td>
+                <td className="caption">{l.note}</td>
+                <td>{l.referrer_name}<br /><span className="caption text-text-muted">{l.referrer_position} · {l.referrer_email}</span>
+                  <br /><span className="caption" style={{ color: l.share_name ? 'var(--success, inherit)' : 'var(--danger)' }}>{l.share_name ? 'Happy to be named' : 'Do not name them'}</span></td>
+                <td>{l.referrer_percent !== null ? `${l.referrer_percent}%` : ''}</td>
+                <td>
+                  <select className="ds-control" style={{ minWidth: 120 }} value={l.status} onChange={async (e) => {
+                    try { await call('lead-status', { id: l.id, status: e.target.value }); load(); } catch (x) { setErr((x as Error).message); }
+                  }}>
+                    {LEAD_STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
+                  </select>
+                </td>
+                <td>
+                  <button type="button" className="ds-btn ds-btn--link ds-btn--sm" style={{ color: 'var(--danger)' }} onClick={async () => {
+                    if (!window.confirm(`Delete the lead for ${l.company}? This cannot be undone.`)) return;
+                    try { await call('delete-lead', { id: l.id }); load(); } catch (x) { setErr((x as Error).message); }
+                  }}>Delete</button>
+                </td>
+              </tr>
+            ))}
+            {rows.length === 0 && !err && <tr><td colSpan={8} className="caption text-text-muted">No leads yet.</td></tr>}
           </tbody>
         </table>
       </div>
