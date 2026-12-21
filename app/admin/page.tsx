@@ -17,11 +17,16 @@ export default async function AdminPage() {
     <Section>
       <div className="ds-row ds-wrap" style={{ justifyContent: 'space-between', gap: '16px' }}>
         <h1 className="h2">New blog post</h1>
-        <form action={logout}>
-          <button type="submit" className="ds-btn ds-btn--ghost ds-btn--sm">
-            Log out
-          </button>
-        </form>
+        <div className="ds-row ds-wrap" style={{ gap: '8px' }}>
+          <Link href="/admin/assessments" className="ds-btn ds-btn--secondary ds-btn--sm">
+            AI assessments
+          </Link>
+          <form action={logout}>
+            <button type="submit" className="ds-btn ds-btn--ghost ds-btn--sm">
+              Log out
+            </button>
+          </form>
+        </div>
       </div>
 
       <div className="ds-admin-layout">

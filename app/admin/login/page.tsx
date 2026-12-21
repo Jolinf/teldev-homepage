@@ -8,7 +8,7 @@ export default async function AdminLoginPage() {
   return (
     <Section>
       <div className="ds-stack" style={{ gap: '24px', maxWidth: '420px', margin: '0 auto' }}>
-        <h1 className="h2">Blog admin</h1>
+        <h1 className="h2">TELDEV admin</h1>
         <LoginForm />
       </div>
     </Section>
