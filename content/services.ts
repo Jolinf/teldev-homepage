@@ -7,6 +7,7 @@ export type ServiceSlug =
   | 'cloud-solutions'
   | 'it-consulting'
   | 'ai-automation'
+  | 'ai-training'
   | 'event-technology';
 
 export interface ServiceNavItem {
@@ -18,7 +19,10 @@ export interface ServiceNavItem {
   more?: { label: string; href: string };
 }
 
-/** Nav/overview copy; the seven service lines, ported from the previous site's service pages. */
+/** Free AI assessment for anyone; the guest paper on assess.teldev.org. */
+export const AI_ASSESSMENT_URL = 'https://assess.teldev.org';
+
+/** Nav/overview copy; the service lines, ported from the previous site's service pages. */
 export const SERVICES: ServiceNavItem[] = [
   {
     slug: 'helpdesk-support',
@@ -56,6 +60,14 @@ export const SERVICES: ServiceNavItem[] = [
     name: 'AI & automation',
     desc: 'Automate only what earns its keep.',
     icon: 'sparkles',
+    more: { label: 'AI training for your team', href: '/services/ai-training' },
+  },
+  {
+    slug: 'ai-training',
+    name: 'AI training for teams',
+    desc: 'Staff who use AI well, and safely.',
+    icon: 'graduation-cap',
+    more: { label: 'Take the free AI assessment', href: 'https://assess.teldev.org' },
   },
   {
     slug: 'event-technology',
@@ -133,6 +145,15 @@ export const SERVICE_DETAILS: Record<ServiceSlug, ServiceDetailCopy> = {
     what: 'We optimise before we automate: every step is eliminated, combined, simplified or kept, and only what survives becomes a candidate. Each candidate is scored on value and risk, every automation gets a defined boundary and failure mode, and AI is used only where it clearly saves time, cost or error, and a person stays in any decision that carries consequence.',
     outcomes:
       'A shorter process, fewer handoffs, and a small number of automations that each pay for themselves. Thirty to ninety days after go-live we re-measure the numbers agreed at the start, and say so plainly if a target was missed.',
+  },
+  'ai-training': {
+    title: 'AI training for teams',
+    lead: 'AI for Business Professionals is our hands-on programme for staff who use AI at work, or should be. Six practical modules, measured with an assessment before and after, so you can see what changed.',
+    problem:
+      'Most teams already use AI, just not well. One person pastes a client document into a free chatbot. Another trusts a confident answer with made-up figures. Others avoid it completely and fall behind. Usually nobody has checked who knows what.',
+    what: 'Every participant starts with a 30-question pre-assessment, so we know where the team stands. Then six practical modules built around real workplace tasks: AI fundamentals, interacting with AI, critical thinking and responsible use, business productivity, tools, agents and workflows, and AI integration. One principle runs through all of it: Think. Check. Own.',
+    outcomes:
+      'Staff who get useful results from AI, check what it gives them, and keep company data out of the wrong tools. A post-assessment at the end measures each person against their starting point, and we share the before-and-after results with you.',
   },
   'event-technology': {
     title: 'TELDEV Events',

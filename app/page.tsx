@@ -46,7 +46,7 @@ export default function HomePage() {
 
       <Section>
         <SectionHeader
-          heading="Seven ways we help"
+          heading="Eight ways we help"
           lead="From the day-to-day support that keeps you running to the automation that removes the work entirely. Start where your problem is."
         />
         <div className="ds-grid-12 ds-svc-compact">

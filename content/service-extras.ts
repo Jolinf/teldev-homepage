@@ -226,6 +226,45 @@ export const SERVICE_EXTRAS: Record<ServiceSlug, ServiceExtras> = {
     ],
     posts: ['how-i-used-ai-to-solve-a-shared-meter-billing-problem', 'building-an-efootball-mobile-cup-tracker-with-ai'],
   },
+  'ai-training': {
+    forWho: [
+      'Organisations whose staff already use ChatGPT, Copilot or Gemini without any guidance',
+      'HR and learning and development teams planning AI upskilling',
+      'Managers who want the productivity gains without data leaks or AI mistakes in client work',
+      'Teams new to AI who need a practical, plain-language start',
+    ],
+    included: [
+      'A 30-question pre-assessment for every participant before training starts',
+      'Six practical modules with exercises built around real workplace tasks',
+      'Responsible use: protecting company data, checking AI output, and knowing when not to use AI',
+      'Hands-on practice with prompting, everyday productivity tasks and AI tools',
+      'A harder post-assessment at the end to measure each person against their starting point',
+      'Results emailed to each participant, and before-and-after results for your organisation',
+    ],
+    faqs: [
+      {
+        q: 'Can we try the assessment before booking?',
+        a: 'Yes. Anyone can take the [free AI assessment](https://assess.teldev.org): 30 questions across the six areas of the programme, with your score in each area at the end. It uses a separate set of questions from the programme itself.',
+      },
+      {
+        q: 'Do our staff need technical skills?',
+        a: 'No. The programme is for professionals in any role. If someone can use email and a web browser, they can take part.',
+      },
+      {
+        q: 'How do we know the training worked?',
+        a: 'Every participant takes a pre-assessment before the training and a post-assessment after it. The post-assessment questions are harder, so the improvement it shows is a conservative figure.',
+      },
+      {
+        q: 'Which AI tools does it cover?',
+        a: 'The skills apply to everyday AI assistants such as ChatGPT, Microsoft Copilot and Google Gemini. The focus is on using them well and safely, not on one product.',
+      },
+      {
+        q: 'How much does it cost?',
+        a: 'It depends on the number of participants and how you want it delivered. [Request a quote](/contact?type=hire) and we will reply within one working day.',
+      },
+    ],
+    posts: [],
+  },
   'event-technology': {
     forWho: [
       'Conferences, conventions and seminars that need registration and check-in',

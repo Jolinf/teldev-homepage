@@ -40,6 +40,8 @@ import {
   Users,
   Mic,
   Quote,
+  GraduationCap,
+  ClipboardCheck,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -86,6 +88,8 @@ export const ICONS = {
   users: Users,
   mic: Mic,
   quote: Quote,
+  'graduation-cap': GraduationCap,
+  'clipboard-check': ClipboardCheck,
 } satisfies Record<string, LucideIcon>;
 
 export type IconName = keyof typeof ICONS;

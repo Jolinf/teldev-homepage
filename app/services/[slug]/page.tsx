@@ -9,7 +9,7 @@ import { Section } from '@/components/section';
 import { SectionHeader } from '@/components/section-header';
 import { ProcessSteps } from '@/components/process-steps';
 import { CTABanner } from '@/components/cta-banner';
-import { SERVICES, SERVICE_DETAILS, type ServiceSlug } from '@/content/services';
+import { AI_ASSESSMENT_URL, SERVICES, SERVICE_DETAILS, type ServiceSlug } from '@/content/services';
 import { SERVICE_EXTRAS } from '@/content/service-extras';
 import type { IconName } from '@/lib/icons';
 import {
@@ -45,8 +45,12 @@ const SEARCH_TITLES: Record<ServiceSlug, string> = {
   'cloud-solutions': 'Cloud solutions for businesses in Lagos',
   'it-consulting': 'IT consulting in Lagos',
   'ai-automation': 'AI and business automation in Lagos',
+  'ai-training': 'AI training for staff and teams in Lagos',
   'event-technology': 'Event technology and ticketing in Lagos',
 };
+
+/** Lower-case a title for use mid-sentence, keeping AI in capitals. */
+const lower = (t: string) => t.toLowerCase().replace(/\bai\b/g, 'AI');
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
@@ -135,6 +139,8 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         </Container>
       </section>
 
+      {slug === 'ai-training' && <FreeAssessment />}
+
       <Section>
         <div className="ds-two-col ds-two-col--start">
           <Reveal className="ds-stack" style={{ gap: '20px' }}>
@@ -169,7 +175,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
       <Section>
         <SectionHeader
-          heading={slug === 'event-technology' ? 'Questions about TELDEV Events' : `Questions about ${detail.title.toLowerCase()}`}
+          heading={slug === 'event-technology' ? 'Questions about TELDEV Events' : `Questions about ${lower(detail.title)}`}
         />
         <div className="ds-faq" style={{ maxWidth: '760px' }}>
           {extras.faqs.map((item) => (
@@ -216,12 +222,59 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           heading={
             slug === 'event-technology'
               ? 'Planning an event? Make it a TELDEV event.'
-              : `Need help with ${detail.title.toLowerCase()}?`
+              : slug === 'ai-training'
+                ? 'Ready to train your team on AI?'
+                : `Need help with ${lower(detail.title)}?`
           }
           body="Tell us what's going wrong or what you want to build. We reply within one working day with a plain answer on how we'd approach it."
           cta="Request a quote"
         />
       </Section>
     </>
+  );
+}
+
+/** The free AI assessment, shown on the AI training page. */
+function FreeAssessment() {
+  const facts: { icon: IconName; value: string; label: string }[] = [
+    { icon: 'clipboard-check', value: '30', label: 'questions on real workplace situations' },
+    { icon: 'sparkles', value: '6', label: 'skill areas, each scored separately' },
+    { icon: 'gift', value: 'Free', label: 'with your results emailed to you' },
+  ];
+  return (
+    <Section navy id="free-assessment">
+      <div className="ds-two-col">
+        <Reveal className="ds-stack" style={{ gap: '16px', alignItems: 'flex-start' }}>
+          <p className="overline">Free AI assessment</p>
+          <h2 className="h2">How much do you really know about AI?</h2>
+          <p className="lead">
+            Test yourself in under an hour. You get your overall score and a profile across the six areas of the
+            programme the moment you finish, so you can see where you are strong and where you are guessing.
+          </p>
+          <div className="ds-row ds-wrap" style={{ gap: '12px' }}>
+            <Button variant="primary" size="lg" icon="arrow-right" href={AI_ASSESSMENT_URL}>
+              Take the free assessment
+            </Button>
+            <Button variant="ghost" size="lg" href="/contact?type=hire">
+              Train your team
+            </Button>
+          </div>
+          <p className="caption">On a laptop or desktop computer. The assessment runs in full screen, one attempt per email address.</p>
+        </Reveal>
+        <div className="ds-stack" style={{ gap: '12px' }}>
+          {facts.map((f, i) => (
+            <Reveal key={f.label} delay={i * 100} className="ds-card ds-row" style={{ gap: '16px', alignItems: 'center' }}>
+              <span className="ds-icon-tile">
+                <Icon name={f.icon} size={22} />
+              </span>
+              <div>
+                <p className="h4" style={{ margin: 0 }}>{f.value}</p>
+                <p className="body text-text-muted" style={{ margin: 0 }}>{f.label}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </Section>
   );
 }
