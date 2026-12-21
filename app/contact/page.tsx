@@ -6,7 +6,9 @@ import { SERVICES } from '@/content/services';
 
 export const metadata: Metadata = generateSEOMetadata({
   title: 'Contact',
-  description: "Tell us what you're trying to do, and we'll tell you plainly whether we can help.",
+  absoluteTitle: 'Contact TELDEV Technologies, Lagos',
+  description:
+    "Talk to TELDEV Technologies about IT support, websites, cloud or AI. Call or WhatsApp 0708 403 6561, email contact@teldev.org, or send a message. We reply within one working day.",
   path: '/contact',
 });
 

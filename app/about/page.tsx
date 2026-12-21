@@ -16,6 +16,7 @@ import { JsonLd } from '@/components/json-ld';
 
 export const metadata: Metadata = generateSEOMetadata({
   title: 'About',
+  absoluteTitle: 'About TELDEV Technologies',
   description:
     'TELDEV Technologies exists to make technology accessible, practical and valuable for everyone, empowering individuals, businesses and communities to simplify work, unlock opportunities and create lasting value.',
   path: '/about',

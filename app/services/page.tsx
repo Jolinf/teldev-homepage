@@ -16,7 +16,7 @@ import {
 import { JsonLd } from '@/components/json-ld';
 
 export const metadata: Metadata = generateSEOMetadata({
-  title: 'Services',
+  title: 'IT services in Lagos, Nigeria',
   description:
     "Helpdesk support, networks, websites and apps, cloud, IT consulting and AI & automation for small and growing organisations in Nigeria. Tell us the problem; we'll tell you what it takes.",
   path: '/services',

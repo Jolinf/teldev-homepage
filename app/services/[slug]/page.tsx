@@ -32,12 +32,23 @@ function getDetail(slug: string) {
   return SERVICE_DETAILS[slug as ServiceSlug];
 }
 
+/** Page titles for search results: what people type into Google, plus the city. */
+const SEARCH_TITLES: Record<ServiceSlug, string> = {
+  'helpdesk-support': 'Helpdesk and IT support in Lagos',
+  'network-infrastructure': 'Network installation and infrastructure in Lagos',
+  'website-development': 'Website and app development in Lagos',
+  'cloud-solutions': 'Cloud solutions for businesses in Lagos',
+  'it-consulting': 'IT consulting in Lagos',
+  'ai-automation': 'AI and business automation in Lagos',
+  'event-technology': 'Event technology and ticketing in Lagos',
+};
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const detail = getDetail(slug);
   if (!detail) return {};
   return generateSEOMetadata({
-    title: detail.title,
+    title: SEARCH_TITLES[slug as ServiceSlug] ?? detail.title,
     description: detail.lead,
     path: `/services/${slug}`,
   });

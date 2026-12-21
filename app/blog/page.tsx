@@ -19,7 +19,8 @@ import { JsonLd } from '@/components/json-ld';
 
 export const metadata: Metadata = generateSEOMetadata({
   title: 'Blog',
-  description: 'Practical advice on websites, IT, cloud and automation for Nigerian businesses.',
+  description:
+    'Practical guides on websites, IT support, cloud, Microsoft 365, AI and automation for Nigerian businesses, from the TELDEV Technologies team.',
   path: '/blog',
 });
 

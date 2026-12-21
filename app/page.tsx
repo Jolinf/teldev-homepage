@@ -20,6 +20,7 @@ import {
 
 export const metadata: Metadata = generateSEOMetadata({
   title: 'Home',
+  absoluteTitle: 'TELDEV Technologies · IT support, websites, cloud and AI in Lagos',
   description:
     'TELDEV Technologies makes technology, AI and automation accessible, practical and impactful for individuals, businesses and communities. Helpdesk, networks, websites and apps, cloud, IT consulting and automation, starting in Nigeria.',
   path: '/',

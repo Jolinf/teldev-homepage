@@ -30,10 +30,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const serviceRoutes = SERVICES.map((s) => `/services/${s.slug}`);
   const workRoutes = getAllWorkEntries().map((entry) => `/work/${entry.slug}`);
-  const blogRoutes = getAllBlogPosts().map((post) => `/blog/${post.slug}`);
+  const posts = getAllBlogPosts();
 
-  return [...staticRoutes, ...serviceRoutes, ...workRoutes, ...blogRoutes].map((path) => ({
+  // Only real dates are given. A "last modified" that is just the build time (the same on
+  // every page) is ignored by Google, so pages without a known date leave it out.
+  const newestPost = posts[0]?.frontmatter.date;
+  const pages: MetadataRoute.Sitemap = [...staticRoutes, ...serviceRoutes, ...workRoutes].map((path) => ({
     url: `${BASE_URL}${path}`,
-    lastModified: new Date(),
+    ...(path === '/blog' && newestPost ? { lastModified: newestPost } : {}),
   }));
+  const blogPages: MetadataRoute.Sitemap = posts.map((post) => ({
+    url: `${BASE_URL}/blog/${post.slug}`,
+    lastModified: post.frontmatter.date,
+  }));
+
+  return [...pages, ...blogPages];
 }

@@ -80,7 +80,15 @@ export default async function BlogPostPage({ params }: PageProps) {
     <>
       <JsonLd
         graph={generateJsonLdGraph([
-          articleSchema({ title: fm.title, description: fm.excerpt, publishedTime: fm.date }),
+          articleSchema({
+            title: fm.title,
+            description: fm.excerpt,
+            publishedTime: fm.date,
+            url,
+            image: fm.image,
+            author: fm.author,
+            authorRole: fm.authorRole,
+          }),
           breadcrumbSchema(breadcrumbs),
         ])}
       />

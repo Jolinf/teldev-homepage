@@ -16,6 +16,12 @@ const isProduction = process.env.NODE_ENV === 'production';
 
 export interface SEOConfig {
   title: string;
+  /**
+   * Full title to use as-is, without the "· TELDEV Technologies" template. Needed on the
+   * home page (the root layout's template doesn't apply to its own page) and wherever the
+   * page title should carry search words like the service and "Lagos".
+   */
+  absoluteTitle?: string;
   description: string;
   path: string;
   keywords?: string[];
@@ -36,6 +42,7 @@ export interface SEOConfig {
 export function generateMetadata(config: SEOConfig): Metadata {
   const {
     title,
+    absoluteTitle,
     description,
     path,
     keywords = [],
@@ -48,7 +55,7 @@ export function generateMetadata(config: SEOConfig): Metadata {
 
   const canonical = `${SITE_URL}${path}`;
   const shouldIndex = isProduction && !noindex;
-  const fullTitle = title === SITE_NAME ? title : `${title} · ${SITE_NAME}`;
+  const fullTitle = absoluteTitle ?? (title === SITE_NAME ? title : `${title} · ${SITE_NAME}`);
   const ogImage = {
     url: image ?? DEFAULT_OG_IMAGE,
     alt: imageAlt ?? fullTitle,
@@ -57,7 +64,7 @@ export function generateMetadata(config: SEOConfig): Metadata {
   };
 
   return {
-    title,
+    title: absoluteTitle ? { absolute: absoluteTitle } : title,
     description,
     keywords: keywords.length ? keywords : undefined,
     robots: shouldIndex ? 'index, follow' : 'noindex, nofollow',
@@ -118,16 +125,31 @@ export function articleSchema({
   title,
   description,
   publishedTime,
+  url,
+  image,
+  author,
+  authorRole,
 }: {
   title: string;
   description: string;
   publishedTime: string;
+  url?: string;
+  image?: string;
+  author?: string;
+  authorRole?: string;
 }) {
+  // Named people get credited as people (Google weighs who wrote a post); otherwise the company.
+  const byPerson = author && author !== SITE_NAME;
   return generateStructuredData('Article', {
     headline: title,
     description,
     datePublished: publishedTime,
-    author: { '@type': 'Organization', name: SITE_NAME },
+    ...(url && { url, mainEntityOfPage: url }),
+    ...(image && { image: image.startsWith('http') ? image : `${SITE_URL}${image}` }),
+    author: byPerson
+      ? { '@type': 'Person', name: author, ...(authorRole && { jobTitle: authorRole }) }
+      : { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+    publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL, logo: `${SITE_URL}/apple-icon` },
   });
 }
 
