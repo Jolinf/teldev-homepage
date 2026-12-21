@@ -10,14 +10,19 @@ import { SectionHeader } from '@/components/section-header';
 import { ProcessSteps } from '@/components/process-steps';
 import { CTABanner } from '@/components/cta-banner';
 import { SERVICES, SERVICE_DETAILS, type ServiceSlug } from '@/content/services';
+import { SERVICE_EXTRAS } from '@/content/service-extras';
 import type { IconName } from '@/lib/icons';
 import {
   generateMetadata as generateSEOMetadata,
   generateJsonLdGraph,
   serviceSchema,
   breadcrumbSchema,
+  faqSchema,
 } from '@/lib/seo';
 import { JsonLd } from '@/components/json-ld';
+import { InlineLinks, stripLinks } from '@/components/inline-links';
+import { BlogCard } from '@/components/blog-card';
+import { getAllBlogPosts } from '@/lib/content';
 
 export function generateStaticParams() {
   return SERVICES.map((s) => ({ slug: s.slug }));
@@ -70,12 +75,18 @@ export default async function ServiceDetailPage({ params }: PageProps) {
     { label: 'Services', href: '/services' },
     { label: detail.title },
   ];
+  const extras = SERVICE_EXTRAS[nav.slug];
+  const allPosts = getAllBlogPosts();
+  const related = extras.posts
+    .map((s) => allPosts.find((p) => p.slug === s))
+    .filter((p): p is NonNullable<typeof p> => !!p);
 
   return (
     <>
       <JsonLd
         graph={generateJsonLdGraph([
           serviceSchema({ name: detail.title, description: detail.lead }),
+          faqSchema(extras.faqs.map((f) => ({ q: f.q, a: stripLinks(f.a) }))),
           breadcrumbSchema(breadcrumbs),
         ])}
       />
@@ -124,10 +135,81 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         </Container>
       </section>
 
+      <Section>
+        <div className="ds-two-col ds-two-col--start">
+          <Reveal className="ds-stack" style={{ gap: '20px' }}>
+            <h2 className="h3">Who it&rsquo;s for</h2>
+            <ul className="ds-plan__list">
+              {extras.forWho.map((item) => (
+                <li key={item}>
+                  <Icon name="arrow-right" size={16} />
+                  <span className="body">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal delay={100} className="ds-stack" style={{ gap: '20px' }}>
+            <h2 className="h3">What&rsquo;s included</h2>
+            <ul className="ds-plan__list">
+              {extras.included.map((item) => (
+                <li key={item}>
+                  <Icon name="check" size={16} />
+                  <span className="body">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+      </Section>
+
       <Section navy id="how-we-work">
         <SectionHeader heading="Plain steps, no black box" />
         <ProcessSteps />
       </Section>
+
+      <Section>
+        <SectionHeader
+          heading={slug === 'event-technology' ? 'Questions about TELDEV Events' : `Questions about ${detail.title.toLowerCase()}`}
+        />
+        <div className="ds-faq" style={{ maxWidth: '760px' }}>
+          {extras.faqs.map((item) => (
+            <details key={item.q} className="ds-faq__item">
+              <summary>
+                <span className="ds-faq__q">{item.q}</span>
+                <Icon name="chevron-down" size={18} className="ds-faq__chev" />
+              </summary>
+              <div className="ds-faq__a ds-faq__a--flush">
+                <p className="body text-text-muted">
+                  <InlineLinks text={item.a} />
+                </p>
+              </div>
+            </details>
+          ))}
+        </div>
+        <p className="body text-text-muted" style={{ marginTop: '24px' }}>
+          <InlineLinks text="More on pricing, support hours and data in our [FAQ](/faq)." />
+        </p>
+      </Section>
+
+      {related.length > 0 && (
+        <Section subtle>
+          <SectionHeader heading="From the blog" />
+          <div className="ds-blog-grid">
+            {related.map((post, i) => (
+              <Reveal key={post.slug} delay={i * 100}>
+                <BlogCard
+                  href={`/blog/${post.slug}`}
+                  category={post.frontmatter.category}
+                  title={post.frontmatter.title}
+                  excerpt={post.frontmatter.excerpt}
+                  date={`${new Date(post.frontmatter.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })} · ${post.frontmatter.readTime}`}
+                  image={post.frontmatter.image}
+                />
+              </Reveal>
+            ))}
+          </div>
+        </Section>
+      )}
 
       <Section>
         <CTABanner

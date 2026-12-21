@@ -26,6 +26,8 @@ import {
 import { JsonLd } from '@/components/json-ld';
 import { findTeamMember } from '@/content/team';
 import { findSavedAuthor } from '@/lib/authors';
+import { SERVICES } from '@/content/services';
+import { serviceForPost } from '@/content/service-extras';
 
 export function generateStaticParams() {
   return getAllBlogPosts().map((post) => ({ slug: post.slug }));
@@ -70,6 +72,9 @@ export default async function BlogPostPage({ params }: PageProps) {
     .filter((p) => p.slug !== slug)
     .slice(0, 3);
   const url = `${SITE_URL}/blog/${slug}`;
+  // Each post links to the service it relates to, so readers (and Google) can reach it.
+  const serviceSlug = serviceForPost(slug);
+  const service = serviceSlug ? SERVICES.find((s) => s.slug === serviceSlug) : undefined;
   const breadcrumbs = [
     { label: 'Home', href: '/' },
     { label: 'Blog', href: '/blog' },
@@ -163,6 +168,19 @@ export default async function BlogPostPage({ params }: PageProps) {
             </ArticleProse>
 
             <footer className="ds-post-footer">
+              {service && (
+                <div className="ds-post-guest">
+                  <div className="ds-stack" style={{ gap: '6px' }}>
+                    <h2 className="h4">Want help with this?</h2>
+                    <p className="body text-text-muted">
+                      {service.name}: {service.desc} See what&rsquo;s included and how we work.
+                    </p>
+                  </div>
+                  <Button variant="primary" icon="arrow-right" href={`/services/${service.slug}`}>
+                    {service.slug === 'event-technology' ? 'Explore TELDEV Events' : `Our ${service.name.toLowerCase()} service`}
+                  </Button>
+                </div>
+              )}
               <div className="ds-post-footer__share">
                 <span className="label">Found this useful? Share it.</span>
                 <ArticleShare url={url} title={fm.title} />
