@@ -1,28 +1,24 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { redirect } from 'next/navigation';
-import { Section } from '@/components/section';
-import { isAdmin } from '@/lib/admin/session';
-import { logout } from '../actions';
+import { requireAdmin } from '@/lib/admin/session';
+import { can } from '@/lib/admin/roles';
 import { AssessmentsAdmin } from '@/components/admin/assessments-admin';
+import { AdminShell } from '@/components/admin/admin-shell';
 
-export const metadata: Metadata = { title: 'Assessments admin', robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: 'AI training · Admin', robots: { index: false, follow: false } };
 // Welcome emails are sent in batches of about 25 seconds each.
 export const maxDuration = 60;
 
 export default async function AssessmentsAdminPage() {
-  if (!(await isAdmin())) redirect('/admin/login');
+  const admin = await requireAdmin('training.read');
+  const readOnly = !can(admin.role, 'training.write');
   return (
-    <Section>
-      <div className="ds-row ds-wrap" style={{ justifyContent: 'space-between', gap: '16px', alignItems: 'center' }}>
-        <h1 className="h2">AI assessments</h1>
-        <div className="ds-row ds-wrap" style={{ gap: '8px' }}>
-          <Link href="/admin" className="ds-btn ds-btn--ghost ds-btn--sm">Blog</Link>
-          <a href="https://assess.teldev.org" target="_blank" rel="noreferrer" className="ds-btn ds-btn--ghost ds-btn--sm">Open assessment site</a>
-          <form action={logout}><button type="submit" className="ds-btn ds-btn--ghost ds-btn--sm">Log out</button></form>
-        </div>
+    <AdminShell admin={admin} active="training">
+      <div className="ds-admin-head">
+        <h1 className="h2">AI training</h1>
+        <a href="https://assess.teldev.org" target="_blank" rel="noreferrer" className="ds-btn ds-btn--ghost ds-btn--sm">Open assessment site</a>
       </div>
+      {readOnly && <p className="ds-badge ds-badge--brand" style={{ display: 'block', padding: '10px 14px' }}>View only: your role can see results and leads but not change anything.</p>}
       <AssessmentsAdmin />
-    </Section>
+    </AdminShell>
   );
 }

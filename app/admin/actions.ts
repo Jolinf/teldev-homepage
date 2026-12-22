@@ -3,7 +3,8 @@
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { compileMDX } from 'next-mdx-remote/rsc';
-import { isAdmin, passwordMatches, startSession, endSession, adminConfigured } from '@/lib/admin/session';
+import { allowed, getAdmin, passwordLoginAvailable, passwordMatches, startLegacySession, endSession } from '@/lib/admin/session';
+import { audit } from '@/lib/admin/audit';
 import { commitFiles, readRepoFile, type RepoFile } from '@/lib/admin/github';
 import { escapeForMdx, readTime, slugify, yamlString } from '@/lib/admin/mdx';
 import { findTeamMember } from '@/content/team';
@@ -16,18 +17,21 @@ export interface LoginState {
 }
 
 export async function login(_prev: LoginState, formData: FormData): Promise<LoginState> {
-  if (!adminConfigured()) return { error: 'The admin is not set up yet: environment variables are missing.' };
+  // Only in setup mode, before Microsoft sign-in is configured.
+  if (!passwordLoginAvailable()) return { error: 'Password sign-in is turned off. Use Sign in with Microsoft.' };
   const password = String(formData.get('password') ?? '');
   if (!passwordMatches(password)) {
     // Slows down guessing.
     await new Promise((r) => setTimeout(r, 1500));
     return { error: 'That password is not right.' };
   }
-  await startSession();
+  await startLegacySession();
   redirect('/admin');
 }
 
 export async function logout() {
+  const admin = await getAdmin();
+  if (admin) await audit(admin, 'signout');
   await endSession();
   redirect('/admin/login');
 }
@@ -79,7 +83,8 @@ async function readImage(value: FormDataEntryValue | null, label: string) {
 }
 
 export async function publishPost(formData: FormData): Promise<PublishResult> {
-  if (!(await isAdmin())) return { ok: false, error: 'Your session has ended. Log in again.' };
+  const check = await allowed('blog.write');
+  if ('error' in check) return { ok: false, error: check.error };
 
   const parsed = postSchema.safeParse({
     title: formData.get('title'),
@@ -186,6 +191,7 @@ export async function publishPost(formData: FormData): Promise<PublishResult> {
     files.push({ path: `content/blog/${slug}.mdx`, content: `${fm}\n${safeBody}\n` });
 
     await commitFiles(files, `${p.draft ? 'Add draft' : 'Publish'} blog post: ${p.title}`);
+    await audit(check.admin, p.draft ? 'blog.draft' : 'blog.publish', `/blog/${slug}`, { title: p.title });
     return { ok: true, url: `/blog/${slug}`, draft: p.draft };
   } catch (e) {
     console.error('[admin] publish failed', e);
