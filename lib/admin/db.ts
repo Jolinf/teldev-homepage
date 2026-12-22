@@ -3,18 +3,20 @@ import postgres from 'postgres';
 
 /**
  * The admin's own database (a Neon database separate from the assessment site's).
- * ADMIN_DATABASE_URL: the connection string. Tables are created on first use.
+ * Connection string: ADMIN_DATABASE_URL, else DATABASE_URL / POSTGRES_URL, which the Vercel Neon integration
+ * adds by itself. Tables are created on first use.
  */
 let client: ReturnType<typeof postgres> | null = null;
+const dbUrl = () => process.env.ADMIN_DATABASE_URL || process.env.DATABASE_URL || process.env.POSTGRES_URL || '';
 
 export function adminDbConfigured() {
-  return Boolean(process.env.ADMIN_DATABASE_URL);
+  return Boolean(dbUrl());
 }
 
 export function db() {
   if (!client) {
-    const url = process.env.ADMIN_DATABASE_URL;
-    if (!url) throw new Error('ADMIN_DATABASE_URL is not set');
+    const url = dbUrl();
+    if (!url) throw new Error('No database: connect Neon to the project, or set ADMIN_DATABASE_URL');
     let host = '';
     try { host = new URL(url).hostname; } catch { /* treated as remote */ }
     const local = host === 'localhost' || host === '127.0.0.1' || host === '::1';

@@ -9,14 +9,9 @@ export function analyticsConfigured() {
   return Boolean(process.env.VERCEL_ANALYTICS_TOKEN && process.env.VERCEL_PROJECT_ID);
 }
 
-export type Row = { key: string; views: number };
+export type Row = { key: string; views: number; visitors: number };
 
-// The API's count field is not named in the published schema, so take the first numeric field.
-function views(r: Record<string, unknown>) {
-  for (const k of ['count', 'pageViews', 'views', 'total', 'value', 'visits']) if (typeof r[k] === 'number') return r[k] as number;
-  for (const v of Object.values(r)) if (typeof v === 'number') return v;
-  return 0;
-}
+const num = (v: unknown) => (typeof v === 'number' ? v : 0);
 
 async function aggregate(by: string, days: number, limit = 10): Promise<Row[]> {
   const until = new Date();
@@ -32,7 +27,8 @@ async function aggregate(by: string, days: number, limit = 10): Promise<Row[]> {
   const data = (await res.json()) as { data?: Record<string, unknown>[] };
   return (data.data ?? []).map((r) => ({
     key: String(by === 'day' ? String(r.timestamp ?? '').slice(0, 10) : (r[by] ?? '') || '(none)'),
-    views: views(r),
+    views: num(r.pageviews),
+    visitors: num(r.visitors),
   }));
 }
 
@@ -45,5 +41,5 @@ export async function analyticsSummary(days = 30) {
     aggregate('deviceType', days, 5),
   ]);
   daily.sort((a, b) => a.key.localeCompare(b.key));
-  return { daily, pages, countries, referrers, devices, total: daily.reduce((n, r) => n + r.views, 0) };
+  return { daily, pages, countries, referrers, devices, total: daily.reduce((n, r) => n + r.views, 0), visitors: daily.reduce((n, r) => n + r.visitors, 0) };
 }

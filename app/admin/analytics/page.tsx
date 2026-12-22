@@ -47,7 +47,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
       {!analyticsConfigured() && (
         <div className="ds-card ds-stack" style={{ gap: '8px' }}>
           <h2 className="h6">Not connected yet</h2>
-          <p className="body text-text-muted">Add <code>VERCEL_ANALYTICS_TOKEN</code> (a Vercel access token) and <code>VERCEL_PROJECT_ID</code> to the teldev.org project in Vercel, plus <code>VERCEL_TEAM_ID</code> if the project is in a team, then redeploy.</p>
+          <p className="body text-text-muted">Add <code>VERCEL_ANALYTICS_TOKEN</code> (a Vercel access token, from Account Settings, Tokens) and <code>VERCEL_PROJECT_ID</code> to the teldev.org project in Vercel, plus <code>VERCEL_TEAM_ID</code> if the project is in a team, then redeploy.</p>
         </div>
       )}
       {error && <p className="ds-badge ds-badge--danger" style={{ display: 'block', padding: '10px 14px' }}>{error}</p>}
@@ -56,6 +56,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
           <div className="ds-card ds-stack" style={{ gap: '4px' }}>
             <span className="caption text-text-muted">Page views, last {days} days</span>
             <b style={{ fontSize: 30 }}>{data.total.toLocaleString()}</b>
+            <span className="caption text-text-muted">{data.visitors.toLocaleString()} visitor-days (each day counts a visitor once)</span>
             <div className="ds-admin-bars" aria-label="Page views per day">
               {data.daily.map((d) => <span key={d.key} data-label={`${d.key}: ${d.views}`} style={{ height: `${(d.views / max) * 100}%` }} />)}
             </div>

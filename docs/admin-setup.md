@@ -2,7 +2,7 @@
 
 The admin at teldev.org/admin signs people in with their Microsoft 365 accounts. Roles, sessions and the activity log live in their own Neon database.
 
-Until steps 1 to 3 are done, the old shared `ADMIN_PASSWORD` still works ("setup mode", Owner only, no Admins/Inbox/Profile/Activity pages). As soon as Microsoft sign-in is configured, the password login switches off.
+Until steps 1 to 3 are done (the Microsoft variables plus a connected database), the old shared `ADMIN_PASSWORD` still works ("setup mode", Owner only, no Admins/Inbox/Profile/Activity pages). As soon as Microsoft sign-in is configured, the password login switches off.
 
 ## 1. App registration (Microsoft Entra admin centre)
 
@@ -15,7 +15,7 @@ Until steps 1 to 3 are done, the old shared `ADMIN_PASSWORD` still works ("setup
 
 ## 2. Database
 
-Create a new database in Neon (not the assessment one) and copy its connection string. Tables are created on first sign-in.
+Connect Neon to the teldev.org project from Vercel (Storage). The integration adds `DATABASE_URL` by itself, and the admin uses it. Tables are created on first sign-in. Set `ADMIN_DATABASE_URL` only if you want the admin to use a different database from the one connected.
 
 ## 3. Vercel environment variables (teldev.org project)
 
@@ -24,7 +24,6 @@ Create a new database in Neon (not the assessment one) and copy its connection s
 | `AUTH_ENTRA_TENANT_ID` | Directory (tenant) ID of the registration |
 | `AUTH_ENTRA_CLIENT_ID` | Application (client) ID |
 | `AUTH_ENTRA_CLIENT_SECRET` | The secret value from step 1.3 |
-| `ADMIN_DATABASE_URL` | Neon connection string from step 2 |
 | `ADMIN_OWNER_EMAILS` | Your address, e.g. `joshua@teldev.org`. Listed people become Owners on their first sign-in. You can remove it once you are in. |
 | `ADMIN_SESSION_SECRET` | Already set. It also encrypts the stored mail tokens, so changing it signs everyone out. |
 | `AUTH_ENTRA_REDIRECT_URI` | Optional: only if the callback URL differs from `<site>/api/admin/auth/callback` |
