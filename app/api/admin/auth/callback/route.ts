@@ -35,16 +35,19 @@ export async function GET(req: Request) {
     await ensureSchema();
     const s = db();
     type A = { id: string; email: string; status: string; oid: string | null };
-    let admin = (await s`SELECT id, email, status, oid FROM admins WHERE oid = ${user.oid} OR email = ${user.email} ORDER BY (oid = ${user.oid}) DESC LIMIT 1`)[0] as A | undefined;
-    if (!admin && bootstrapOwners().includes(user.email)) {
+    let admin = (await s`SELECT id, email, status, oid FROM admins WHERE oid = ${user.oid} OR email IN ${s(user.emails)} ORDER BY (oid = ${user.oid}) DESC LIMIT 1`)[0] as A | undefined;
+    if (!admin && user.emails.some((e) => bootstrapOwners().includes(e))) {
       const id = newId();
       await s`INSERT INTO admins (id, email, name, role, status, oid) VALUES (${id}, ${user.email}, ${user.name}, 'owner', 'active', ${user.oid})`;
       admin = { id, email: user.email, status: 'active', oid: user.oid };
       await audit({ id, email: user.email }, 'admin.bootstrap', user.email);
     }
     if (!admin) {
-      await audit(null, 'signin.denied', user.email, { reason: 'not an admin' });
-      return fail(req, 'notadmin');
+      await audit(null, 'signin.denied', user.email, { reason: 'not an admin', addresses: user.emails });
+      // Show the person which account Microsoft signed them in with, so a mismatch is easy to spot.
+      const res = fail(req, 'notadmin');
+      res.cookies.set('teldev_admin_denied', user.emails.join(', '), { httpOnly: true, secure: true, sameSite: 'lax', path: '/admin/login', maxAge: 120 });
+      return res;
     }
     // An address reassigned to a different person in Microsoft 365 must not inherit the old person's access.
     if (admin.oid && admin.oid !== user.oid) {

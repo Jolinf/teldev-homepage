@@ -1,3 +1,4 @@
+import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { Section } from '@/components/section';
 import { getAdmin, passwordLoginAvailable, ssoConfigured } from '@/lib/admin/session';
@@ -17,11 +18,12 @@ const ERRORS: Record<string, string> = {
 export default async function AdminLoginPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   if (await getAdmin()) redirect('/admin');
   const { error } = await searchParams;
+  const deniedAs = error === 'notadmin' ? (await cookies()).get('teldev_admin_denied')?.value : undefined;
   return (
     <Section>
       <div className="ds-stack" style={{ gap: '24px', maxWidth: '420px', margin: '0 auto' }}>
         <h1 className="h2">TELDEV admin</h1>
-        {error && ERRORS[error] && <p className="ds-badge ds-badge--danger" style={{ display: 'block', padding: '10px 14px' }}>{ERRORS[error]}</p>}
+        {error && ERRORS[error] && <p className="ds-badge ds-badge--danger" style={{ display: 'block', padding: '10px 14px' }}>{ERRORS[error]}{deniedAs && <><br /><span style={{ fontWeight: 400 }}>Microsoft signed you in as {deniedAs}. If you expected a different account, sign out of Microsoft or use another browser profile.</span></>}</p>}
         {ssoConfigured() && (
           <div className="ds-card ds-stack" style={{ gap: '16px' }}>
             <p className="body text-text-muted" style={{ margin: 0 }}>Sign in with your TELDEV Microsoft 365 account.</p>

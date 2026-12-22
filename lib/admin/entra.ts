@@ -85,7 +85,10 @@ export async function me(accessToken: string) {
   const res = await graph(accessToken, '/me?$select=id,displayName,mail,userPrincipalName');
   if (!res.ok) throw new Error('Could not read your Microsoft 365 profile.');
   const u = (await res.json()) as { id: string; displayName?: string; mail?: string | null; userPrincipalName?: string };
-  return { oid: u.id, name: u.displayName || '', email: (u.mail || u.userPrincipalName || '').toLowerCase() };
+  // An account can have a mail address that differs from its sign-in name (for example a custom domain added
+  // after the account was created). Admins are matched on either.
+  const emails = [...new Set([u.mail, u.userPrincipalName].filter(Boolean).map((e) => e!.toLowerCase()))];
+  return { oid: u.id, name: u.displayName || '', email: emails[0] || '', emails };
 }
 
 /** A small profile photo as a data URL, or null when the account has none. */
