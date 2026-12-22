@@ -356,7 +356,9 @@ function Results() {
     const head = ['Reference', 'Assessment', 'Name', 'Email', 'Position', 'Department', 'Company', 'Status', 'Score %', 'Correct', ...SECTIONS.map((s) => `S${s.n} ${s.short} %`), 'Warnings', 'Started', 'Submitted', 'Submission', 'Result email'];
     const lines = shown.map((a) => [a.ref, a.test, a.name, a.email, a.position, a.department, a.organisation, a.status, a.percent ?? '', a.correct ?? '',
       ...SECTIONS.map((s) => a.section_scores?.find((x) => x.section === s.n)?.percent ?? ''), a.violations, fmt(a.started_at), fmt(a.submitted_at), a.submit_reason ?? '', a.email_sent ? 'sent' : 'not sent']);
-    const text = [head, ...lines].map((l) => l.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+    // Text that candidates typed can start with = + - @, which Excel would run as a formula: prefix it with a quote.
+    const cell = (v: unknown) => { const t = String(v); return `"${(/^[=+\-@\t\r]/.test(t) ? `'${t}` : t).replace(/"/g, '""')}"`; };
+    const text = [head, ...lines].map((l) => l.map(cell).join(',')).join('\r\n');
     const url = URL.createObjectURL(new Blob(['\ufeff' + text], { type: 'text/csv' }));
     const el = document.createElement('a');
     el.href = url; el.download = `teldev-assessment-results-${new Date().toISOString().slice(0, 10)}.csv`; el.click();

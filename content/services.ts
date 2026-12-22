@@ -19,8 +19,8 @@ export interface ServiceNavItem {
   more?: { label: string; href: string };
 }
 
-/** Free AI assessment for anyone; the guest paper on assess.teldev.org. */
-export const AI_ASSESSMENT_URL = 'https://assess.teldev.org';
+/** Free AI assessment for anyone; assess.teldev.org/guest. */
+export const AI_ASSESSMENT_URL = 'https://assess.teldev.org/guest';
 
 /** Nav/overview copy; the service lines, ported from the previous site's service pages. */
 export const SERVICES: ServiceNavItem[] = [
@@ -67,7 +67,7 @@ export const SERVICES: ServiceNavItem[] = [
     name: 'AI training for teams',
     desc: 'Staff who use AI well, and safely.',
     icon: 'graduation-cap',
-    more: { label: 'Take the free AI assessment', href: 'https://assess.teldev.org' },
+    more: { label: 'Take the free AI assessment', href: 'https://assess.teldev.org/guest' },
   },
   {
     slug: 'event-technology',
