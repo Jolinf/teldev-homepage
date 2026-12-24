@@ -19,7 +19,7 @@ type Attempt = {
   id: string; test: string; ref: string; name: string; email: string; position: string; department: string; organisation: string;
   company_id: string | null; status: string; started_at: string | null; submitted_at: string | null; submit_reason: string | null;
   violations: number; violation_log: { kind: string; at: string }[]; correct: number | null; percent: number | null;
-  section_scores: { section: number; percent: number }[] | null; email_sent: boolean; created_at: string;
+  section_scores: { section: number; percent: number }[] | null; email_sent: boolean; updates_agreed_at?: string | null; created_at: string;
 };
 type Company = {
   id: string; name: string; code: string; pre_open: boolean; post_open: boolean; roster_count: number;
@@ -353,9 +353,9 @@ function Results() {
     (!filter || JSON.stringify([a.name, a.email, a.organisation, a.department, a.ref]).toLowerCase().includes(filter.toLowerCase()))), [rows, filter, co]);
 
   const csv = () => {
-    const head = ['Reference', 'Assessment', 'Name', 'Email', 'Position', 'Department', 'Company', 'Status', 'Score %', 'Correct', ...SECTIONS.map((s) => `S${s.n} ${s.short} %`), 'Warnings', 'Started', 'Submitted', 'Submission', 'Result email'];
+    const head = ['Reference', 'Assessment', 'Name', 'Email', 'Position', 'Department', 'Company', 'Status', 'Score %', 'Correct', ...SECTIONS.map((s) => `S${s.n} ${s.short} %`), 'Warnings', 'Started', 'Submitted', 'Submission', 'Result email', 'Training emails'];
     const lines = shown.map((a) => [a.ref, a.test, a.name, a.email, a.position, a.department, a.organisation, a.status, a.percent ?? '', a.correct ?? '',
-      ...SECTIONS.map((s) => a.section_scores?.find((x) => x.section === s.n)?.percent ?? ''), a.violations, fmt(a.started_at), fmt(a.submitted_at), a.submit_reason ?? '', a.email_sent ? 'sent' : 'not sent']);
+      ...SECTIONS.map((s) => a.section_scores?.find((x) => x.section === s.n)?.percent ?? ''), a.violations, fmt(a.started_at), fmt(a.submitted_at), a.submit_reason ?? '', a.email_sent ? 'sent' : 'not sent', a.test === 'guest' ? (a.updates_agreed_at ? 'yes' : 'no') : '']);
     // Text that candidates typed can start with = + - @, which Excel would run as a formula: prefix it with a quote.
     const cell = (v: unknown) => { const t = String(v); return `"${(/^[=+\-@\t\r]/.test(t) ? `'${t}` : t).replace(/"/g, '""')}"`; };
     const text = [head, ...lines].map((l) => l.map(cell).join(',')).join('\r\n');
@@ -384,7 +384,7 @@ function Results() {
           <thead><tr>
             <th>Ref</th><th>Assessment</th><th>Name</th><th>Company</th><th>Status</th><th>Score</th>
             {SECTIONS.map((s) => <th key={s.n} title={s.short}>S{s.n}</th>)}
-            <th>Warnings</th><th>Submitted</th><th>How</th><th>Email</th><th></th>
+            <th>Warnings</th><th>Submitted</th><th>How</th><th>Email</th><th title="Guests who agreed to emails about the AI training">Training emails</th><th></th>
           </tr></thead>
           <tbody>
             {shown.map((a) => (
@@ -400,6 +400,7 @@ function Results() {
                 <td>{fmt(a.submitted_at)}</td>
                 <td className="caption">{a.submit_reason}</td>
                 <td>{a.status === 'submitted' ? (a.email_sent ? 'sent' : 'not sent') : ''}</td>
+                <td>{a.test === 'guest' ? (a.updates_agreed_at ? 'yes' : 'no') : ''}</td>
                 <td>
                   <button type="button" className="ds-btn ds-btn--link ds-btn--sm" style={{ color: 'var(--danger)' }} onClick={async () => {
                     if (!window.confirm(`Delete ${a.name}'s ${a.test} attempt? This lets them sit it again and cannot be undone.`)) return;
