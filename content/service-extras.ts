@@ -244,7 +244,7 @@ export const SERVICE_EXTRAS: Record<ServiceSlug, ServiceExtras> = {
     faqs: [
       {
         q: 'Can we try the assessment before booking?',
-        a: 'Yes. Anyone can take the [free AI assessment](https://assess.teldev.org/guest): 30 questions across the six areas of the programme, with your score in each area at the end. It uses a separate set of questions from the programme itself.',
+        a: 'Yes. Anyone can take the [free AI assessment](https://assess.teldev.org/guest): 15 quick questions across the six areas of the programme, with no time limit, and your score in each area at the end. It uses a separate set of questions from the programme itself.',
       },
       {
         q: 'Do our staff need technical skills?',
